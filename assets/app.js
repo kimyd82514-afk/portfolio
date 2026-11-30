@@ -215,7 +215,7 @@ function curve(pts) {
     const ax = (P[ai - 1][0] + P[ai][0]) / 2;
     s.append(svg('rect', { x: ax, y: m.t - 18, width: W - m.r + 14 - ax, height: H - m.b - m.t + 18, fill: 'rgba(255,255,255,0.12)' }));
     s.append(svg('line', { x1: ax, x2: ax, y1: m.t - 18, y2: H - m.b, stroke: 'rgba(255,255,255,0.7)', 'stroke-dasharray': '3 3' }));
-    s.append(svg('text', { x: ax + 6, y: m.t - 6, fill: '#fff', 'font-size': 11, 'font-weight': 600 }, '비교 후'));
+    s.append(svg('text', { x: W - m.r + 8, y: H - m.b - 7, 'text-anchor': 'end', fill: '#fff', 'font-size': 11, 'font-weight': 600 }, '비교 후'));
   }
   s.append(svg('line', { x1: m.l - 14, x2: W - m.r + 14, y1: H - m.b, y2: H - m.b, stroke: 'rgba(255,255,255,0.8)' }));
   let d = `M${P[0][0]},${P[0][1]}`;

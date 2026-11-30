@@ -6,70 +6,60 @@
   "channel": "Meta · WhatsApp",
   "industry": "치과 (해외 환자)",
   "before": {
-    "from": "2026-03-01",
-    "to": "2026-08-31",
-    "label": "2026년 3~8월"
+    "from": "2026-05-01",
+    "to": "2026-07-31",
+    "label": "2026년 5~7월"
   },
   "after": {
-    "from": "2026-09-01",
-    "to": "2026-11-30",
-    "label": "2026년 9~11월"
+    "from": "2026-08-01",
+    "to": "2026-10-31",
+    "label": "2026년 8~10월"
   },
   "verified": "verified",
   "contribution": {
     "stars": null,
     "note": "전략기획본부 · 퍼포먼스 마케터"
   },
-  "summary": "해외 환자 Meta 광고의 월 매출과 ROAS를 함께 끌어올렸습니다.",
-  "problem": "해외 환자 Meta 광고(왓츠앱 문의)를 시작한 2026년 3~8월에는 월별 ROAS가 36%~1,126%로 크게 흔들렸습니다.",
+  "summary": "해외 환자 Meta 광고비는 줄이고 월 매출과 ROAS는 끌어올렸습니다.",
+  "problem": "2026년 5~7월 해외 환자 Meta 광고(왓츠앱 문의)는 월별 ROAS가 37%~599%로 크게 흔들렸습니다.",
   "actions": [
     "Meta 광고로 해외 환자 왓츠앱 문의 유입 운영 (2026년 3월 시작)",
     "유입경로·소재·응대·상담 차수·내원·동의 여부를 한 시트에서 관리하는 해외 DB 체크 시트 운영",
     "9월부터 월별 매출·광고비·내원·동의 수와 ROAS를 매월 집계"
   ],
-  "result": "월평균 매출 +329.5%, 월평균 광고비 +86.4%, ROAS 378% → 872%. 9~11월 3개월 연속 월 ROAS 700% 이상을 유지했습니다.",
+  "result": "월평균 매출 +170.1%, 월평균 광고비 −17.9%, ROAS 320% → 1,053%. 8~10월 3개월 연속 월 ROAS 1,000% 이상을 기록했습니다.",
   "notes": [],
   "kpis": [
     {
       "key": "conversion_value",
       "label": "월평균 매출",
       "kind": "band",
-      "before": "500만원대",
-      "after": "2,000만원대",
-      "change": 3.2952,
+      "before": "600만원대",
+      "after": "1,000만원대",
+      "change": 1.7006,
       "invert": false
     },
     {
       "key": "cost",
       "label": "월평균 광고비",
       "kind": "band",
-      "before": "100만원대",
-      "after": "200만원대",
-      "change": 0.8636,
-      "invert": null
+      "before": "200만원대",
+      "after": "100만원대",
+      "change": -0.179,
+      "invert": true
     },
     {
       "key": "roas",
       "label": "ROAS",
       "kind": "pct",
-      "before": 3.7836,
-      "after": 8.7201,
-      "change": 1.3047,
+      "before": 3.201,
+      "after": 10.5298,
+      "change": 2.2895,
       "invert": false
     }
   ],
   "series": [],
   "curve": [
-    {
-      "label": "03월",
-      "roas": 0.0,
-      "period": "before"
-    },
-    {
-      "label": "04월",
-      "roas": 2.35,
-      "period": "before"
-    },
     {
       "label": "05월",
       "roas": 0.365,
@@ -88,7 +78,7 @@
     {
       "label": "08월",
       "roas": 11.264,
-      "period": "before"
+      "period": "after"
     },
     {
       "label": "09월",
@@ -99,14 +89,10 @@
       "label": "10월",
       "roas": 10.334,
       "period": "after"
-    },
-    {
-      "label": "11월",
-      "roas": 7.072,
-      "period": "after"
     }
   ],
   "curve_title": "월별 ROAS 흐름",
   "curve_note": "큰 숫자 = 비교 기간 합계 ROAS · 점 = 2026년 월별 ROAS",
-  "source_label": "해외 DB 유입경로 체크 시트"
+  "source_label": "해외 DB 유입경로 체크 시트",
+  "curve_big": "320% → 1,053%"
 }
