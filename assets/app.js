@@ -43,11 +43,11 @@ function renderNav(cases) {
 function renderHero(site) {
   document.getElementById('h-ko').textContent = site.name;
   document.getElementById('h-en').textContent = site.name_en;
-  document.getElementById('h-role').textContent = `${site.role_en} · ${site.company}`;
+  document.getElementById('h-role').textContent = site.role_en;
 }
 
 function renderIntro(site) {
-  document.getElementById('i-meta').textContent = `${site.name_en}  |  ${site.role}  |  ${ym(site.period.from)} – ${ym(site.period.to)}`;
+  document.getElementById('i-meta').textContent = `${site.name_en}  |  ${site.role}  |  경력 ${site.career_total}`;
   const cols = document.getElementById('i-cols');
   site.intro_paragraphs.forEach((p) => cols.append(el('p', '', p)));
   const fig = document.getElementById('i-figures');
@@ -68,7 +68,8 @@ function renderCase(c, i) {
   if (c.before.from) tags.append(el('span', '', `${c.before.label} → ${c.after.label}`));
   tags.append(el('span', c.verified === 'verified' ? 'verified' : '', c.verified === 'verified' ? '원본 데이터 검증' : '운영 기록 기준'));
   const st = el('span');
-  st.append(el('span', 'stars', '★'.repeat(c.contribution.stars) + '☆'.repeat(5 - c.contribution.stars)), document.createTextNode(' ' + c.contribution.note));
+  if (c.contribution.stars) st.append(el('span', 'stars', '★'.repeat(c.contribution.stars) + '☆'.repeat(5 - c.contribution.stars) + ' '));
+  st.append(document.createTextNode(c.contribution.note));
   tags.append(st);
   head.append(tags);
   sec.append(head);
@@ -105,7 +106,8 @@ function renderCase(c, i) {
 
 function sourceLine(c) {
   const period = c.before.from ? `${ym(c.before.from.slice(0, 7))} – ${ym(c.after.to.slice(0, 7))}` : '기간 비공개';
-  return `${period} | 출처: ${c.verified === 'verified' ? '운영 리포트 원본(RAW)' : '운영 기록'}`;
+  const label = c.source_label || (c.verified === 'verified' ? '운영 리포트 원본(RAW)' : '운영 기록');
+  return `${period} | 출처: ${label}`;
 }
 
 /* 원형 게이지: 가장 의미 있는 개선 지표 하나 */
@@ -186,14 +188,14 @@ function weekly(c) {
 function curvePanel(c, src) {
   const p = el('div', 'panel feature');
   const roas = c.kpis.find((k) => k.key === 'roas' && k.kind === 'pct');
-  const pts = weekly(c);
-  p.append(el('div', 'kicker', pts.length ? `${c.channel} 주간 ROAS 흐름` : `${c.channel} 운영 기록`));
+  const pts = c.curve || weekly(c);
+  p.append(el('div', 'kicker', pts.length ? (c.curve_title || `${c.channel} 주간 ROAS 흐름`) : `${c.channel} 운영 기록`));
   let big = '';
   if (roas) big = `ROAS ${roasText(roas.before)} → ${roasText(roas.after)}`;
   else if (c.hero) big = `ROAS ${c.hero.before ? c.hero.before + ' → ' : ''}${c.hero.text}`;
   p.append(el('div', 'big', big));
   if (pts.length >= 2) {
-    p.append(el('div', 'sub', '주 단위 평균 · 광고비가 아주 적은 주는 제외'));
+    p.append(el('div', 'sub', c.curve_note || '주 단위 평균 · 광고비가 아주 적은 주는 제외'));
     p.append(curve(pts));
   } else {
     p.append(el('div', 'sub', '원본 리포트가 없어 기간별 곡선은 그리지 않았습니다.'));
@@ -236,28 +238,36 @@ function curve(pts) {
     if (label.has(i)) {
       const anchor = i === 0 ? 'start' : last ? 'end' : 'middle';
       s.append(svg('text', { x: px, y: py - 12, 'text-anchor': anchor, fill: '#fff', 'font-size': last ? 18 : 12, 'font-weight': 700 }, roasText(pts[i].roas)));
-      s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': anchor, fill: '#fff', 'font-size': 11 }, pts[i].date.slice(5).replace('-', '/') + ' 주'));
+      s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': anchor, fill: '#fff', 'font-size': 11 }, pts[i].label || pts[i].date.slice(5).replace('-', '/') + ' 주'));
     }
   });
   return s;
 }
 
 /* ---------- 경력 (Biography 형식) ---------- */
-function renderBio(site) {
-  const brands = document.getElementById('b-brands');
-  site.career.forEach(([name, s, e]) => {
-    const li = el('li');
-    li.append(el('span', '', s ? `${ym(s)} – ${ym(e)}` : '기간 정리 중'), el('span', '', name));
-    brands.append(li);
-  });
-  const work = document.getElementById('b-work');
-  site.strengths.forEach(([t, d]) => { const li = el('li'); li.append(el('span', '', t), el('span', '', d)); work.append(li); });
-  site.duties.forEach((d) => work.append(el('li', 'plain', d)));
-  const tools = document.getElementById('b-tools');
-  site.tools.forEach((t) => { const li = el('li'); li.append(el('span', '', 'Tool'), el('span', '', t)); tools.append(li); });
-  site.certs.forEach((t) => { const li = el('li'); li.append(el('span', '', 'Certificate'), el('span', '', t)); tools.append(li); });
-  site.education.forEach((t) => { const li = el('li'); li.append(el('span', '', 'Education'), el('span', '', t)); tools.append(li); });
+function bioItem(period, title, detail) {
+  const li = el('li', 'entry');
+  li.append(el('span', 'when', period));
+  const body = el('span', 'what');
+  body.append(el('b', '', title));
+  if (detail) body.append(el('small', '', detail));
+  li.append(body);
+  return li;
+}
 
+function renderBio(site) {
+  const ex = document.getElementById('b-exp');
+  site.experience.forEach((e) => ex.append(bioItem(e.period, `${e.company} · ${e.team}`, `${e.role} — ${e.duties}`)));
+  const ed = document.getElementById('b-edu');
+  site.education_list.forEach((e) => ed.append(bioItem(e.period, e.name, e.detail)));
+  site.activities.forEach((e) => ed.append(bioItem(e.period, e.name, e.detail)));
+  const ce = document.getElementById('b-cert');
+  site.cert_list.forEach((e) => ce.append(bioItem(e.period, e.name, e.detail)));
+  const sk = document.getElementById('b-skills');
+  site.skills.forEach((t) => sk.append(el('span', 'skill', t)));
+
+  document.getElementById('t-title').textContent = site.brand_period_note;
+  if (site.career.every((r) => r[1])) document.querySelector('.t-note').remove();
   const box = document.getElementById('timeline');
   const toM = (v) => { const [y, m] = v.split('-').map(Number); return y * 12 + m - 1; };
   const start = toM(site.period.from), end = toM(site.period.to) + 1, span = end - start;
@@ -270,11 +280,12 @@ function renderBio(site) {
   }
   axis.append(el('div'), ticks);
   box.append(axis);
-  site.career.forEach(([name, s, e]) => {
-    const row = el('div', 't-row'), track = el('div', 't-track'), bar = el('div', 't-bar' + (s ? '' : ' unknown'));
-    const a = s ? toM(s) : start, z = e ? toM(e) + 1 : end;
+  site.career.forEach(([name, s0, e]) => {
+    const row = el('div', 't-row'), track = el('div', 't-track'), bar = el('div', 't-bar' + (s0 ? '' : ' unknown'));
+    const a = s0 ? toM(s0) : start, z = e ? toM(e) + 1 : end;
     bar.style.left = pos(a) + '%';
     bar.style.width = pos(z) - pos(a) + '%';
+    bar.title = s0 ? `${name} · ${ym(s0)} – ${ym(e)}` : name;
     track.append(bar);
     row.append(el('div', 't-name', name), track);
     box.append(row);
