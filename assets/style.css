@@ -163,10 +163,10 @@ footer p { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
 
 @media (max-width: 720px) { .feature .big { font-size: 25px; white-space: nowrap; } }
 
-/* 사진 아래쪽(상의)에 이름이 겹치도록 */
-.hero .portrait { --pw: min(520px, 86vw); position: relative; width: var(--pw); margin: 0 auto 26px; }
-.hero .photo { width: 100%; }
-.hero .photo img { filter: none; }
-.hero .names { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: max-content; }
-.hero .names .ko { font-size: calc(var(--pw) * 0.05); }
-.hero .names .en { margin: 2px 0 0; font-size: calc(var(--pw) * 0.12); }
+/* 사진 뒤 필기체 곡선 (SVG) */
+.hero { position: relative; overflow: hidden; }
+.hero .script { position: absolute; left: 50%; top: 0; width: 1000px; height: 640px; transform: translateX(-50%); z-index: 0; pointer-events: none; }
+.hero .script path { fill: var(--accent); }
+.hero .photo, .hero .ko, .hero .en, .hero .role { position: relative; z-index: 1; }
+.hero .photo { width: 220px; margin: 0 auto 28px; outline: 3px solid var(--accent); }
+@media (max-width: 720px) { .hero .photo { width: 160px; } .hero .script { width: 640px; height: 410px; top: 36px; opacity: .35; } }
