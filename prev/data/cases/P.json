@@ -1,0 +1,124 @@
+{
+  "id": "P",
+  "code": "P사",
+  "title": "치과 인하우스 마케팅 효율 개선",
+  "platform": "multi",
+  "channel": "Meta · 네이버 · 강남언니 · 바비톡 · LMS",
+  "industry": "치과 (심미·임플란트)",
+  "before": {
+    "from": "2024-08-01",
+    "to": "2024-11-30",
+    "label": "2024년 8~11월"
+  },
+  "after": {
+    "from": "2025-01-01",
+    "to": "2025-03-31",
+    "label": "2025년 1~3월"
+  },
+  "compare_per_day": false,
+  "verified": "verified",
+  "contribution": {
+    "stars": null,
+    "note": "데이터팀 · 광고 집행·심의 소재 기획·데이터 분석 담당"
+  },
+  "summary": "월평균 마케팅비는 줄이고 매출과 DB는 늘려, ROAS를 506%에서 609%로 끌어올렸습니다.",
+  "problem": "2024년 하반기 월별 ROAS가 395%~585%로 크게 흔들렸고, 연말에는 인콜 DB가 줄어 신규 환자 유입이 불안정했습니다.",
+  "actions": [
+    "매월 인·아웃 DB, 채널별 매출·마케팅비·ROAS·객단가를 한 장으로 보는 월간 보고 운영",
+    "Meta 자체 광고 예산을 조정해 아웃 DB 확보 (2월 아웃 DB가 12월 대비 약 1.5배)",
+    "강남언니·바비톡 이벤트·후기 관리와 기획전·부스팅으로 앱 내 상위 노출 유지",
+    "LMS는 시즌 이슈에 맞춰 월 1~2회 발송, CS팀과 부재·이탈 DB 재컨택"
+  ],
+  "result": "월평균 매출 +13.4%, 월평균 DB +13.6%, 월평균 마케팅비 −5.8%. ROAS 506% → 609%, DB 1건당 마케팅비 −17.1%. 3월에는 비교 기간 중 가장 높은 월 매출과 ROAS 642%를 기록했습니다.",
+  "notes": [
+    "월간 보고 시트의 월 합계 기준 (외국인·해외 환자 매출 제외)",
+    "2024년 12월은 마케팅비 합계가 없어 비교에서 제외"
+  ],
+  "kpis": [
+    {
+      "key": "conversion_value",
+      "label": "월평균 매출",
+      "kind": "band",
+      "before": "9억원대",
+      "after": "10억원대",
+      "change": 0.134,
+      "invert": false
+    },
+    {
+      "key": "conversions",
+      "label": "월평균 DB",
+      "kind": "band",
+      "before": "1,000건대",
+      "after": "1,000건대",
+      "change": 0.136,
+      "invert": false
+    },
+    {
+      "key": "cost",
+      "label": "월평균 마케팅비",
+      "kind": "band",
+      "before": "1억원대",
+      "after": "1억원대",
+      "change": -0.058,
+      "invert": true
+    },
+    {
+      "key": "cpa",
+      "label": "DB당 마케팅비",
+      "kind": "band",
+      "before": "12만원대",
+      "after": "10만원대",
+      "change": -0.171,
+      "invert": true
+    },
+    {
+      "key": "roas",
+      "label": "ROAS",
+      "kind": "pct",
+      "before": 5.057,
+      "after": 6.089,
+      "change": 0.204,
+      "invert": false
+    }
+  ],
+  "curve": [
+    {
+      "label": "24.08",
+      "roas": 5.85,
+      "period": "before"
+    },
+    {
+      "label": "24.09",
+      "roas": 3.95,
+      "period": "before"
+    },
+    {
+      "label": "24.10",
+      "roas": 4.95,
+      "period": "before"
+    },
+    {
+      "label": "24.11",
+      "roas": 5.5,
+      "period": "before"
+    },
+    {
+      "label": "25.01",
+      "roas": 5.49,
+      "period": "after"
+    },
+    {
+      "label": "25.02",
+      "roas": 6.34,
+      "period": "after"
+    },
+    {
+      "label": "25.03",
+      "roas": 6.42,
+      "period": "after"
+    }
+  ],
+  "curve_title": "월별 ROAS 흐름",
+  "curve_note": "월 합계 기준 · 2024년 12월 제외",
+  "source_label": "월간 마케팅 보고 시트"
+}
