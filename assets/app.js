@@ -63,15 +63,6 @@ function renderCase(c, i) {
   const h3 = el('h3');
   h3.append(el('span', '', `${c.code} · ${c.title}`));
   head.append(h3);
-  const tags = el('div', 'case-tags');
-  tags.append(el('span', '', c.industry));
-  if (c.before.from) tags.append(el('span', '', `${c.before.label} → ${c.after.label}`));
-  tags.append(el('span', c.verified === 'verified' ? 'verified' : '', c.verified === 'verified' ? '원본 데이터 검증' : '운영 기록 기준'));
-  const st = el('span');
-  if (c.contribution.stars) st.append(el('span', 'stars', '★'.repeat(c.contribution.stars) + '☆'.repeat(5 - c.contribution.stars) + ' '));
-  st.append(document.createTextNode(c.contribution.note));
-  tags.append(st);
-  head.append(tags);
   sec.append(head);
 
   const src = sourceLine(c);
@@ -213,7 +204,9 @@ function curve(pts) {
   const W = 340, H = 300, m = { l: 24, r: 36, t: 46, b: 54 };
   const s = svg('svg', { class: 'curve', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '주간 ROAS 추이 곡선' });
   const ys = pts.map((p) => p.roas);
-  const lo = Math.min(...ys) * 0.55, hi = Math.max(...ys) * 1.12;
+  const mn = Math.min(...ys), mx = Math.max(...ys);
+  const lo = Math.max(0, mn - (mx - mn) * 0.35) - (mx - mn) * 0.08, hi = mx + (mx - mn) * 0.15;
+  const dense = pts.length > 7, fmt = (v) => (dense ? Math.round(v * 100) + '%' : roasText(v));
   const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r);
   const y = (v) => H - m.b - ((v - lo) / (hi - lo)) * (H - m.t - m.b);
   const P = pts.map((p, i) => [x(i), y(p.roas)]);
@@ -238,8 +231,8 @@ function curve(pts) {
     const key = i === top;
     s.append(svg('circle', { cx: px, cy: py, r: key ? 5 : 3.5, fill: '#fff' }));
     if (key) s.append(svg('text', { x: px, y: py - 12, 'text-anchor': 'middle', fill: '#fff', 'font-size': 15, 'font-weight': 700 }, roasText(pts[i].roas)));
-    s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700, opacity: key ? 1 : 0.95 }, roasText(pts[i].roas)));
-    s.append(svg('text', { x: px, y: H - m.b + 34, 'text-anchor': 'middle', fill: 'rgba(255,255,255,0.8)', 'font-size': 10 }, pts[i].label || pts[i].date.slice(5).replace('-', '/') + ' 주'));
+    s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': 'middle', fill: '#fff', 'font-size': dense ? 9.5 : 11, 'font-weight': 700, opacity: key ? 1 : 0.95 }, fmt(pts[i].roas)));
+    s.append(svg('text', { x: px, y: H - m.b + 34, 'text-anchor': 'middle', fill: 'rgba(255,255,255,0.8)', 'font-size': dense ? 9 : 10 }, pts[i].label || pts[i].date.slice(5).replace('-', '/') + ' 주'));
   });
   return s;
 }

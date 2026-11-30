@@ -1,76 +1,112 @@
 {
   "id": "R",
-  "code": "R사",
-  "title": "Meta 소재 테스트 효율 개선",
+  "code": "B치과",
+  "title": "해외 환자 Meta 광고 효율 개선",
   "platform": "meta",
-  "channel": "Meta",
-  "industry": "중장년 여성 의류",
+  "channel": "Meta · WhatsApp",
+  "industry": "치과 (해외 환자)",
   "before": {
-    "label": "개선 전"
+    "from": "2026-03-01",
+    "to": "2026-08-31",
+    "label": "2026년 3~8월"
   },
   "after": {
-    "label": "개선 후"
+    "from": "2026-09-01",
+    "to": "2026-11-30",
+    "label": "2026년 9~11월"
   },
-  "verified": "pending",
+  "verified": "verified",
   "contribution": {
-    "stars": 4,
-    "note": "사수와 공동 운영 · 실무 운영 담당"
+    "stars": null,
+    "note": "전략기획본부 · 퍼포먼스 마케터"
   },
-  "summary": "매일 소재를 테스트하고 명확한 OFF 기준으로 걸러, Meta 매체 ROAS를 월평균 500%에서 1000%로 끌어올렸습니다.",
-  "problem": "다른 매체 효율이 떨어지면서 Meta에서 빠르게 고효율 소재를 찾아야 했습니다.",
+  "summary": "해외 환자 Meta 광고의 월 매출과 ROAS를 함께 끌어올렸습니다.",
+  "problem": "해외 환자 Meta 광고(왓츠앱 문의)를 시작한 2026년 3~8월에는 월별 ROAS가 36%~1,126%로 크게 흔들렸습니다.",
   "actions": [
-    "매일 할인율 강조·가격 강조 소재를 2개씩 기획해 별도 캠페인으로 테스트",
-    "5천원 소진 후 전환이 없거나 ROAS 1000% 미만이면 OFF (최근 14일 기준)",
-    "고효율 소재는 어드밴티지 캠페인 리타겟팅으로 확장"
+    "Meta 광고로 해외 환자 왓츠앱 문의 유입 운영 (2026년 3월 시작)",
+    "유입경로·소재·응대·상담 차수·내원·동의 여부를 한 시트에서 관리하는 해외 DB 체크 시트 운영",
+    "9월부터 월별 매출·광고비·내원·동의 수와 ROAS를 매월 집계"
   ],
-  "result": "META 매체 ROAS 월평균 500% → 1000% 상승",
+  "result": "월평균 매출 +329.5%, 월평균 광고비 +86.4%, ROAS 378% → 872%. 9~11월 3개월 연속 월 ROAS 700% 이상을 유지했습니다.",
   "notes": [],
   "kpis": [
     {
+      "key": "conversion_value",
+      "label": "월평균 매출",
+      "kind": "band",
+      "before": "500만원대",
+      "after": "2,000만원대",
+      "change": 3.2952,
+      "invert": false
+    },
+    {
+      "key": "cost",
+      "label": "월평균 광고비",
+      "kind": "band",
+      "before": "100만원대",
+      "after": "200만원대",
+      "change": 0.8636,
+      "invert": null
+    },
+    {
       "key": "roas",
-      "label": "Meta ROAS (월평균)",
-      "kind": "text",
-      "before": "500%",
-      "after": "1000%",
-      "change": null
-    },
-    {
-      "key": "rule",
-      "label": "소재 OFF 기준",
-      "kind": "text",
-      "before": null,
-      "after": "ROAS 1000% 미만",
-      "change": null
-    },
-    {
-      "key": "test",
-      "label": "신규 소재 테스트",
-      "kind": "text",
-      "before": null,
-      "after": "하루 2개",
-      "change": null
+      "label": "ROAS",
+      "kind": "pct",
+      "before": 3.7836,
+      "after": 8.7201,
+      "change": 1.3047,
+      "invert": false
     }
   ],
   "series": [],
-  "hero": {
-    "text": "+100%",
-    "before": null,
-    "label": "Meta 월평균 ROAS 500% → 1000%",
-    "ratio": 1.0
-  },
   "curve": [
     {
-      "label": "개선 전",
-      "roas": 5.0,
+      "label": "03월",
+      "roas": 0.0,
       "period": "before"
     },
     {
-      "label": "개선 후",
-      "roas": 10.0,
+      "label": "04월",
+      "roas": 2.35,
+      "period": "before"
+    },
+    {
+      "label": "05월",
+      "roas": 0.365,
+      "period": "before"
+    },
+    {
+      "label": "06월",
+      "roas": 5.987,
+      "period": "before"
+    },
+    {
+      "label": "07월",
+      "roas": 0.479,
+      "period": "before"
+    },
+    {
+      "label": "08월",
+      "roas": 11.264,
+      "period": "before"
+    },
+    {
+      "label": "09월",
+      "roas": 10.402,
+      "period": "after"
+    },
+    {
+      "label": "10월",
+      "roas": 10.334,
+      "period": "after"
+    },
+    {
+      "label": "11월",
+      "roas": 7.072,
       "period": "after"
     }
   ],
-  "curve_title": "Meta 월평균 ROAS 변화",
-  "curve_note": "운영 기록 기준 월평균 · 개선 전·후 두 시점 비교",
-  "curve_big": "500% → 1,000%"
+  "curve_title": "월별 ROAS 흐름",
+  "curve_note": "큰 숫자 = 비교 기간 합계 ROAS · 점 = 2026년 월별 ROAS",
+  "source_label": "해외 DB 유입경로 체크 시트"
 }
