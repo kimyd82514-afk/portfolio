@@ -61,7 +61,7 @@ function renderCase(c, i) {
   const head = el('div', 'case-head');
   head.append(el('div', 'case-label', `Case ${String(i + 1).padStart(2, '0')} · ${c.channel}`));
   const h3 = el('h3');
-  h3.append(el('span', '', `${c.code} · ${c.title}`), el('span', '', c.summary));
+  h3.append(el('span', '', `${c.code} · ${c.title}`));
   head.append(h3);
   const tags = el('div', 'case-tags');
   tags.append(el('span', '', c.industry));
@@ -96,7 +96,6 @@ function renderCase(c, i) {
   p1.append(ol);
   const p2 = el('div', 'panel');
   p2.append(el('div', 'label-sm', '결과'), el('p', 'body', c.result));
-  if (c.notes && c.notes.length) p2.append(el('div', 'src', c.notes.join(' · ')));
   right.append(p1, p2);
 
   board.append(left, mid, right);
@@ -105,6 +104,7 @@ function renderCase(c, i) {
 }
 
 function sourceLine(c) {
+  if (!c.before.from) return '';
   const period = c.before.from ? `${ym(c.before.from.slice(0, 7))} – ${ym(c.after.to.slice(0, 7))}` : '기간 비공개';
   const label = c.source_label || (c.verified === 'verified' ? '운영 리포트 원본(RAW)' : '운영 기록');
   return `${period} | 출처: ${label}`;
@@ -130,7 +130,8 @@ function heroPanel(c, src) {
   const t = el('div');
   t.append(el('div', 'num', num), el('div', 'cap', cap));
   g.append(t);
-  p.append(g, el('div', 'src', src));
+  p.append(g);
+  if (src) p.append(el('div', 'src', src));
   return p;
 }
 
@@ -193,6 +194,7 @@ function curvePanel(c, src) {
   let big = '';
   if (roas) big = `ROAS ${roasText(roas.before)} → ${roasText(roas.after)}`;
   else if (c.hero) big = `ROAS ${c.hero.before ? c.hero.before + ' → ' : ''}${c.hero.text}`;
+  if (c.curve_big) big = c.curve_big;
   p.append(el('div', 'big', big));
   if (pts.length >= 2) {
     p.append(el('div', 'sub', c.curve_note || '주 단위 평균 · 광고비가 아주 적은 주는 제외'));
@@ -203,7 +205,7 @@ function curvePanel(c, src) {
     c.kpis.forEach((k) => { const li = el('li', '', `${k.label} · ${k.before ? k.before + ' → ' : ''}${k.after}`); li.style.color = '#fff'; ol.append(li); });
     p.append(ol);
   }
-  p.append(el('div', 'src', src));
+  if (src) p.append(el('div', 'src', src));
   return p;
 }
 

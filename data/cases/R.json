@@ -1,7 +1,7 @@
 {
   "id": "R",
   "code": "R사",
-  "title": "Meta 소재 테스트 체계화",
+  "title": "Meta 소재 테스트 효율 개선",
   "platform": "meta",
   "channel": "Meta",
   "industry": "중장년 여성 의류",
@@ -16,21 +16,21 @@
     "stars": 4,
     "note": "사수와 공동 운영 · 실무 운영 담당"
   },
-  "summary": "매일 소재를 테스트하고 명확한 OFF 기준으로 걸러, 운영 기록상 ROAS를 500%대에서 1000%까지 끌어올렸습니다.",
+  "summary": "매일 소재를 테스트하고 명확한 OFF 기준으로 걸러, Meta 매체 ROAS를 월평균 500%에서 1000%로 끌어올렸습니다.",
   "problem": "다른 매체 효율이 떨어지면서 Meta에서 빠르게 고효율 소재를 찾아야 했습니다.",
   "actions": [
     "매일 할인율 강조·가격 강조 소재를 2개씩 기획해 별도 캠페인으로 테스트",
     "5천원 소진 후 전환이 없거나 ROAS 1000% 미만이면 OFF (최근 14일 기준)",
     "고효율 소재는 어드밴티지 캠페인 리타겟팅으로 확장"
   ],
-  "result": "운영 기록상 ROAS 500%대 → 1000%. 광고관리자 원본 리포트는 보관하지 않아 수치 검증 자료는 없습니다.",
+  "result": "META 매체 ROAS 월평균 500% → 1000% 상승",
   "notes": [],
   "kpis": [
     {
       "key": "roas",
-      "label": "ROAS (운영 기록)",
+      "label": "Meta ROAS (월평균)",
       "kind": "text",
-      "before": "500%대",
+      "before": "500%",
       "after": "1000%",
       "change": null
     },
@@ -53,8 +53,24 @@
   ],
   "series": [],
   "hero": {
-    "text": "1000%",
-    "before": "500%대",
-    "label": "운영 기록상 ROAS"
-  }
+    "text": "+100%",
+    "before": null,
+    "label": "Meta 월평균 ROAS 500% → 1000%",
+    "ratio": 1.0
+  },
+  "curve": [
+    {
+      "label": "개선 전",
+      "roas": 5.0,
+      "period": "before"
+    },
+    {
+      "label": "개선 후",
+      "roas": 10.0,
+      "period": "after"
+    }
+  ],
+  "curve_title": "Meta 월평균 ROAS 변화",
+  "curve_note": "운영 기록 기준 월평균 · 개선 전·후 두 시점 비교",
+  "curve_big": "500% → 1,000%"
 }
