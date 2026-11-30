@@ -208,7 +208,7 @@ function curvePanel(c, src) {
 }
 
 function curve(pts) {
-  const W = 340, H = 300, m = { l: 18, r: 30, t: 46, b: 44 };
+  const W = 340, H = 300, m = { l: 24, r: 36, t: 46, b: 54 };
   const s = svg('svg', { class: 'curve', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '주간 ROAS 추이 곡선' });
   const ys = pts.map((p) => p.roas);
   const lo = Math.min(...ys) * 0.55, hi = Math.max(...ys) * 1.12;
@@ -218,11 +218,11 @@ function curve(pts) {
   const ai = pts.findIndex((p) => p.period === 'after');
   if (ai > 0) {
     const ax = (P[ai - 1][0] + P[ai][0]) / 2;
-    s.append(svg('rect', { x: ax, y: m.t - 18, width: W - m.r + 12 - ax, height: H - m.b - m.t + 18, fill: 'rgba(255,255,255,0.12)' }));
+    s.append(svg('rect', { x: ax, y: m.t - 18, width: W - m.r + 14 - ax, height: H - m.b - m.t + 18, fill: 'rgba(255,255,255,0.12)' }));
     s.append(svg('line', { x1: ax, x2: ax, y1: m.t - 18, y2: H - m.b, stroke: 'rgba(255,255,255,0.7)', 'stroke-dasharray': '3 3' }));
     s.append(svg('text', { x: ax + 6, y: m.t - 6, fill: '#fff', 'font-size': 11, 'font-weight': 600 }, '비교 후'));
   }
-  s.append(svg('line', { x1: m.l, x2: W - m.r + 12, y1: H - m.b, y2: H - m.b, stroke: 'rgba(255,255,255,0.8)' }));
+  s.append(svg('line', { x1: m.l - 14, x2: W - m.r + 14, y1: H - m.b, y2: H - m.b, stroke: 'rgba(255,255,255,0.8)' }));
   let d = `M${P[0][0]},${P[0][1]}`;
   for (let i = 0; i < P.length - 1; i++) {
     const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
@@ -231,15 +231,13 @@ function curve(pts) {
     d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
   }
   s.append(svg('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2.2 }));
-  const label = new Set([0, Math.floor((P.length - 1) / 2), P.length - 1]);
+  const top = ys.indexOf(Math.max(...ys));
   P.forEach(([px, py], i) => {
-    const last = i === P.length - 1;
-    s.append(svg('circle', { cx: px, cy: py, r: last ? 5 : 3.5, fill: '#fff' }));
-    if (label.has(i)) {
-      const anchor = i === 0 ? 'start' : last ? 'end' : 'middle';
-      s.append(svg('text', { x: px, y: py - 12, 'text-anchor': anchor, fill: '#fff', 'font-size': last ? 18 : 12, 'font-weight': 700 }, roasText(pts[i].roas)));
-      s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': anchor, fill: '#fff', 'font-size': 11 }, pts[i].label || pts[i].date.slice(5).replace('-', '/') + ' 주'));
-    }
+    const key = i === top;
+    s.append(svg('circle', { cx: px, cy: py, r: key ? 5 : 3.5, fill: '#fff' }));
+    if (key) s.append(svg('text', { x: px, y: py - 12, 'text-anchor': 'middle', fill: '#fff', 'font-size': 15, 'font-weight': 700 }, roasText(pts[i].roas)));
+    s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700, opacity: key ? 1 : 0.95 }, roasText(pts[i].roas)));
+    s.append(svg('text', { x: px, y: H - m.b + 34, 'text-anchor': 'middle', fill: 'rgba(255,255,255,0.8)', 'font-size': 10 }, pts[i].label || pts[i].date.slice(5).replace('-', '/') + ' 주'));
   });
   return s;
 }

@@ -1,6 +1,6 @@
 {
   "id": "P",
-  "code": "P사",
+  "code": "T치과",
   "title": "치과 인하우스 마케팅 효율 개선",
   "platform": "multi",
   "channel": "Meta · 네이버 · 강남언니 · 바비톡 · LMS",
@@ -119,6 +119,6 @@
     }
   ],
   "curve_title": "월별 ROAS 흐름",
-  "curve_note": "월 합계 기준 · 2024년 12월 제외",
+  "curve_note": "큰 숫자 = 비교 기간 월 합계 ROAS · 점 = 월별 ROAS (2024년 12월 제외)",
   "source_label": "월간 마케팅 보고 시트"
 }

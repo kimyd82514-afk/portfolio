@@ -161,3 +161,4 @@ footer p { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
 .skills .skill { font-size: 12px; border: 1px solid var(--accent); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
 .timeline h5 span { color: var(--ink); font-weight: 400; }
 @media (max-width: 720px) { .hero .photo { width: 160px; } }
+@media (max-width: 720px) { .feature .big { font-size: 25px; white-space: nowrap; } }
