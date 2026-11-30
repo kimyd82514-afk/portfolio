@@ -1,0 +1,520 @@
+{
+  "id": "P",
+  "code": "P사",
+  "title": "네이버 쇼핑검색 매출 확대",
+  "platform": "naver",
+  "channel": "네이버 쇼핑검색",
+  "industry": "건강기능식품",
+  "before": {
+    "from": "2024-03-01",
+    "to": "2024-03-31",
+    "label": "2024년 3월"
+  },
+  "after": {
+    "from": "2024-04-01",
+    "to": "2024-04-30",
+    "label": "2024년 4월"
+  },
+  "verified": "verified",
+  "contribution": {
+    "stars": 5,
+    "note": "단독 운영"
+  },
+  "summary": "검색어 정리와 핵심 상품 입찰 강화로 월 전환매출 +35% 달성. 대신 광고비가 더 크게 늘어 ROAS는 낮아졌습니다.",
+  "problem": "전환 없이 광고비만 쓰는 검색어가 계속 발생했고, 월 매출 목표를 채우려면 노출을 더 확보해야 했습니다.",
+  "actions": [
+    "매주 월요일 검색어 리포트를 점검해 ‘5천원 이상 소진 + 전환 없음’ 검색어를 제외키워드로 등록",
+    "매출 목표 달성을 위해 핵심 상품군 입찰가 상향",
+    "디바이스별(PC·모바일) 월간 성과표로 효율 모니터링"
+  ],
+  "result": "전환 +22%, 전환매출 +35%. 공격적인 입찰로 광고비가 +56% 늘어 ROAS는 낮아졌고, 이후 효율 기준 예산 재배분을 과제로 정리했습니다.",
+  "notes": [
+    "월 합계 비교",
+    "4월 초(4/1~10)는 광고비 소진이 거의 없어 일자별 ROAS에서 제외",
+    "광고비는 VAT 제외 기준"
+  ],
+  "compare_per_day": false,
+  "days": {
+    "before": 26,
+    "after": 29
+  },
+  "kpis": [
+    {
+      "key": "cost",
+      "label": "광고비",
+      "kind": "band",
+      "before": "900만원대",
+      "after": "1,000만원대",
+      "change": 0.5636,
+      "invert": null
+    },
+    {
+      "key": "conversion_value",
+      "label": "전환매출",
+      "kind": "band",
+      "before": "1,000만원대",
+      "after": "1,000만원대",
+      "change": 0.3533,
+      "invert": false
+    },
+    {
+      "key": "impressions",
+      "label": "노출",
+      "kind": "band",
+      "before": "20만회대",
+      "after": "30만회대",
+      "change": 0.1688,
+      "invert": false
+    },
+    {
+      "key": "clicks",
+      "label": "클릭",
+      "kind": "band",
+      "before": "2,000회대",
+      "after": "2,000회대",
+      "change": 0.2051,
+      "invert": false
+    },
+    {
+      "key": "conversions",
+      "label": "전환",
+      "kind": "band",
+      "before": "300건대",
+      "after": "300건대",
+      "change": 0.2233,
+      "invert": false
+    },
+    {
+      "key": "ctr",
+      "label": "CTR",
+      "kind": "pct",
+      "before": 0.0083,
+      "after": 0.0086,
+      "change": 0.031,
+      "invert": false
+    },
+    {
+      "key": "cpc",
+      "label": "CPC",
+      "kind": "band",
+      "before": "4,000원대",
+      "after": "5,000원대",
+      "change": 0.2975,
+      "invert": true
+    },
+    {
+      "key": "cvr",
+      "label": "전환율",
+      "kind": "pct",
+      "before": 0.1331,
+      "after": 0.1351,
+      "change": 0.0151,
+      "invert": false
+    },
+    {
+      "key": "cpa",
+      "label": "CPA",
+      "kind": "band",
+      "before": "3만원대",
+      "after": "3만원대",
+      "change": 0.2783,
+      "invert": true
+    },
+    {
+      "key": "roas",
+      "label": "ROAS",
+      "kind": "pct",
+      "before": 1.3292,
+      "after": 1.1504,
+      "change": -0.1345,
+      "invert": false
+    }
+  ],
+  "series": [
+    {
+      "date": "2024-03-01",
+      "period": "before",
+      "cost_idx": 137.9,
+      "revenue_idx": 127.7,
+      "roas": 1.2315
+    },
+    {
+      "date": "2024-03-02",
+      "period": "before",
+      "cost_idx": 184.1,
+      "revenue_idx": 200.4,
+      "roas": 1.447
+    },
+    {
+      "date": "2024-03-03",
+      "period": "before",
+      "cost_idx": 162.5,
+      "revenue_idx": 165.4,
+      "roas": 1.3526
+    },
+    {
+      "date": "2024-03-04",
+      "period": "before",
+      "cost_idx": 179.2,
+      "revenue_idx": 173.8,
+      "roas": 1.2893
+    },
+    {
+      "date": "2024-03-05",
+      "period": "before",
+      "cost_idx": 0.0,
+      "revenue_idx": 4.7,
+      "roas": null
+    },
+    {
+      "date": "2024-03-06",
+      "period": "before",
+      "cost_idx": 210.9,
+      "revenue_idx": 103.9,
+      "roas": 0.6546
+    },
+    {
+      "date": "2024-03-07",
+      "period": "before",
+      "cost_idx": 201.9,
+      "revenue_idx": 93.8,
+      "roas": 0.6176
+    },
+    {
+      "date": "2024-03-08",
+      "period": "before",
+      "cost_idx": 21.0,
+      "revenue_idx": 24.4,
+      "roas": 1.5382
+    },
+    {
+      "date": "2024-03-09",
+      "period": "before",
+      "cost_idx": 0.0,
+      "revenue_idx": 0.0,
+      "roas": null
+    },
+    {
+      "date": "2024-03-13",
+      "period": "before",
+      "cost_idx": 23.3,
+      "revenue_idx": 71.4,
+      "roas": 4.0828
+    },
+    {
+      "date": "2024-03-14",
+      "period": "before",
+      "cost_idx": 17.0,
+      "revenue_idx": 26.1,
+      "roas": null
+    },
+    {
+      "date": "2024-03-15",
+      "period": "before",
+      "cost_idx": 19.2,
+      "revenue_idx": 70.7,
+      "roas": null
+    },
+    {
+      "date": "2024-03-16",
+      "period": "before",
+      "cost_idx": 39.7,
+      "revenue_idx": 102.3,
+      "roas": 3.4296
+    },
+    {
+      "date": "2024-03-17",
+      "period": "before",
+      "cost_idx": 37.1,
+      "revenue_idx": 96.8,
+      "roas": 3.4697
+    },
+    {
+      "date": "2024-03-18",
+      "period": "before",
+      "cost_idx": 54.8,
+      "revenue_idx": 84.9,
+      "roas": 2.0591
+    },
+    {
+      "date": "2024-03-19",
+      "period": "before",
+      "cost_idx": 81.4,
+      "revenue_idx": 92.0,
+      "roas": 1.5031
+    },
+    {
+      "date": "2024-03-20",
+      "period": "before",
+      "cost_idx": 80.5,
+      "revenue_idx": 106.4,
+      "roas": 1.7579
+    },
+    {
+      "date": "2024-03-21",
+      "period": "before",
+      "cost_idx": 66.5,
+      "revenue_idx": 103.1,
+      "roas": 2.0603
+    },
+    {
+      "date": "2024-03-22",
+      "period": "before",
+      "cost_idx": 115.0,
+      "revenue_idx": 145.3,
+      "roas": 1.6797
+    },
+    {
+      "date": "2024-03-23",
+      "period": "before",
+      "cost_idx": 141.6,
+      "revenue_idx": 137.6,
+      "roas": 1.292
+    },
+    {
+      "date": "2024-03-24",
+      "period": "before",
+      "cost_idx": 166.5,
+      "revenue_idx": 177.2,
+      "roas": 1.4145
+    },
+    {
+      "date": "2024-03-25",
+      "period": "before",
+      "cost_idx": 233.0,
+      "revenue_idx": 192.6,
+      "roas": 1.0985
+    },
+    {
+      "date": "2024-03-26",
+      "period": "before",
+      "cost_idx": 276.6,
+      "revenue_idx": 171.3,
+      "roas": 0.8231
+    },
+    {
+      "date": "2024-03-27",
+      "period": "before",
+      "cost_idx": 150.5,
+      "revenue_idx": 98.8,
+      "roas": 0.8724
+    },
+    {
+      "date": "2024-03-28",
+      "period": "before",
+      "cost_idx": 0.0,
+      "revenue_idx": 0.0,
+      "roas": null
+    },
+    {
+      "date": "2024-03-29",
+      "period": "before",
+      "cost_idx": 0.0,
+      "revenue_idx": 4.7,
+      "roas": null
+    },
+    {
+      "date": "2024-04-02",
+      "period": "after",
+      "cost_idx": 1.1,
+      "revenue_idx": 32.5,
+      "roas": null
+    },
+    {
+      "date": "2024-04-03",
+      "period": "after",
+      "cost_idx": 1.7,
+      "revenue_idx": 59.2,
+      "roas": null
+    },
+    {
+      "date": "2024-04-04",
+      "period": "after",
+      "cost_idx": 1.3,
+      "revenue_idx": 51.1,
+      "roas": null
+    },
+    {
+      "date": "2024-04-05",
+      "period": "after",
+      "cost_idx": 0.8,
+      "revenue_idx": 15.6,
+      "roas": null
+    },
+    {
+      "date": "2024-04-06",
+      "period": "after",
+      "cost_idx": 0.9,
+      "revenue_idx": 59.8,
+      "roas": null
+    },
+    {
+      "date": "2024-04-07",
+      "period": "after",
+      "cost_idx": 0.9,
+      "revenue_idx": 74.6,
+      "roas": null
+    },
+    {
+      "date": "2024-04-08",
+      "period": "after",
+      "cost_idx": 1.2,
+      "revenue_idx": 40.6,
+      "roas": null
+    },
+    {
+      "date": "2024-04-09",
+      "period": "after",
+      "cost_idx": 1.1,
+      "revenue_idx": 46.3,
+      "roas": null
+    },
+    {
+      "date": "2024-04-10",
+      "period": "after",
+      "cost_idx": 1.2,
+      "revenue_idx": 35.0,
+      "roas": null
+    },
+    {
+      "date": "2024-04-11",
+      "period": "after",
+      "cost_idx": 1.1,
+      "revenue_idx": 9.9,
+      "roas": null
+    },
+    {
+      "date": "2024-04-12",
+      "period": "after",
+      "cost_idx": 117.8,
+      "revenue_idx": 170.5,
+      "roas": 1.9237
+    },
+    {
+      "date": "2024-04-13",
+      "period": "after",
+      "cost_idx": 172.5,
+      "revenue_idx": 138.7,
+      "roas": 1.0687
+    },
+    {
+      "date": "2024-04-14",
+      "period": "after",
+      "cost_idx": 163.2,
+      "revenue_idx": 170.5,
+      "roas": 1.3882
+    },
+    {
+      "date": "2024-04-15",
+      "period": "after",
+      "cost_idx": 248.6,
+      "revenue_idx": 312.1,
+      "roas": 1.6688
+    },
+    {
+      "date": "2024-04-16",
+      "period": "after",
+      "cost_idx": 336.9,
+      "revenue_idx": 279.2,
+      "roas": 1.1017
+    },
+    {
+      "date": "2024-04-17",
+      "period": "after",
+      "cost_idx": 376.4,
+      "revenue_idx": 211.6,
+      "roas": 0.7473
+    },
+    {
+      "date": "2024-04-18",
+      "period": "after",
+      "cost_idx": 246.1,
+      "revenue_idx": 168.9,
+      "roas": 0.912
+    },
+    {
+      "date": "2024-04-19",
+      "period": "after",
+      "cost_idx": 125.1,
+      "revenue_idx": 87.7,
+      "roas": 0.9315
+    },
+    {
+      "date": "2024-04-20",
+      "period": "after",
+      "cost_idx": 129.0,
+      "revenue_idx": 74.4,
+      "roas": 0.7669
+    },
+    {
+      "date": "2024-04-21",
+      "period": "after",
+      "cost_idx": 178.8,
+      "revenue_idx": 118.5,
+      "roas": 0.8807
+    },
+    {
+      "date": "2024-04-22",
+      "period": "after",
+      "cost_idx": 256.5,
+      "revenue_idx": 176.0,
+      "roas": 0.9119
+    },
+    {
+      "date": "2024-04-23",
+      "period": "after",
+      "cost_idx": 365.0,
+      "revenue_idx": 202.7,
+      "roas": 0.7381
+    },
+    {
+      "date": "2024-04-24",
+      "period": "after",
+      "cost_idx": 162.4,
+      "revenue_idx": 210.1,
+      "roas": 1.7195
+    },
+    {
+      "date": "2024-04-25",
+      "period": "after",
+      "cost_idx": 239.4,
+      "revenue_idx": 155.5,
+      "roas": 0.8636
+    },
+    {
+      "date": "2024-04-26",
+      "period": "after",
+      "cost_idx": 230.3,
+      "revenue_idx": 119.0,
+      "roas": 0.687
+    },
+    {
+      "date": "2024-04-27",
+      "period": "after",
+      "cost_idx": 207.8,
+      "revenue_idx": 63.4,
+      "roas": 0.4053
+    },
+    {
+      "date": "2024-04-28",
+      "period": "after",
+      "cost_idx": 242.6,
+      "revenue_idx": 169.9,
+      "roas": 0.9308
+    },
+    {
+      "date": "2024-04-29",
+      "period": "after",
+      "cost_idx": 249.2,
+      "revenue_idx": 215.4,
+      "roas": 1.1486
+    },
+    {
+      "date": "2024-04-30",
+      "period": "after",
+      "cost_idx": 6.7,
+      "revenue_idx": 43.6,
+      "roas": null
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "id": "O",
+  "code": "O사",
+  "title": "Google GDN 소재 효율 개선",
+  "platform": "google",
+  "channel": "Google GDN",
+  "industry": "홈·리빙 자사몰",
+  "before": {
+    "from": "2023-10-01",
+    "to": "2023-10-31",
+    "label": "2023년 10월"
+  },
+  "after": {
+    "from": "2023-11-01",
+    "to": "2023-11-30",
+    "label": "2023년 11월"
+  },
+  "verified": "verified",
+  "contribution": {
+    "stars": 4,
+    "note": "사수와 공동 운영 · 실무 운영 담당"
+  },
+  "summary": "비효율 소재를 정리해 하루 평균 광고비는 그대로 두고 하루 평균 전환매출 +27%, ROAS 620% → 806%.",
+  "problem": "GDN 캠페인 안에서 구글 실적 등급 ‘나쁨’ 소재가 예산을 함께 쓰고 있었습니다.",
+  "actions": [
+    "소재별 구글 실적 등급 점검",
+    "‘나쁨’ 등급 소재 OFF, 효율 소재 위주로 예산 재정비",
+    "매체별 운영 현황 리포트로 GDN 효율을 타 매체와 비교"
+  ],
+  "result": "하루 평균 광고비 −2%, 하루 평균 전환매출 +27%, ROAS 620% → 806%. 같은 기간 자사몰 거래액은 +23%였습니다.",
+  "notes": [
+    "GDN은 10/17 시작 → 10월 15일, 11월 30일 운영이라 하루 평균으로 비교",
+    "전환은 직접 전환 기준"
+  ],
+  "compare_per_day": true,
+  "days": {
+    "before": 15,
+    "after": 30
+  },
+  "kpis": [
+    {
+      "key": "cost",
+      "label": "광고비",
+      "kind": "band",
+      "before": "50만원대",
+      "after": "100만원대",
+      "change": -0.024,
+      "invert": null
+    },
+    {
+      "key": "conversion_value",
+      "label": "전환매출",
+      "kind": "band",
+      "before": "300만원대",
+      "after": "800만원대",
+      "change": 0.2687,
+      "invert": false
+    },
+    {
+      "key": "impressions",
+      "label": "노출",
+      "kind": "band",
+      "before": "50만회대",
+      "after": "100만회대",
+      "change": 0.2062,
+      "invert": false
+    },
+    {
+      "key": "clicks",
+      "label": "클릭",
+      "kind": "band",
+      "before": "1,000회대",
+      "after": "2,000회대",
+      "change": -0.1746,
+      "invert": false
+    },
+    {
+      "key": "conversions",
+      "label": "전환",
+      "kind": "band",
+      "before": "50건대",
+      "after": "200건대",
+      "change": 0.9674,
+      "invert": false
+    },
+    {
+      "key": "ctr",
+      "label": "CTR",
+      "kind": "pct",
+      "before": 0.0031,
+      "after": 0.0021,
+      "change": -0.3157,
+      "invert": false
+    },
+    {
+      "key": "cpc",
+      "label": "CPC",
+      "kind": "band",
+      "before": "300원대",
+      "after": "300원대",
+      "change": 0.1824,
+      "invert": true
+    },
+    {
+      "key": "cvr",
+      "label": "전환율",
+      "kind": "pct",
+      "before": 0.0307,
+      "after": 0.0731,
+      "change": 1.3835,
+      "invert": false
+    },
+    {
+      "key": "cpa",
+      "label": "CPA",
+      "kind": "band",
+      "before": "1만원대",
+      "after": "5,000원대",
+      "change": -0.5039,
+      "invert": true
+    },
+    {
+      "key": "roas",
+      "label": "ROAS",
+      "kind": "pct",
+      "before": 6.1993,
+      "after": 8.0588,
+      "change": 0.2999,
+      "invert": false
+    }
+  ],
+  "series": [
+    {
+      "date": "2023-10-17",
+      "period": "before",
+      "cost_idx": 111.1,
+      "revenue_idx": 111.6,
+      "roas": 6.2274
+    },
+    {
+      "date": "2023-10-18",
+      "period": "before",
+      "cost_idx": 185.4,
+      "revenue_idx": 146.4,
+      "roas": 4.8966
+    },
+    {
+      "date": "2023-10-19",
+      "period": "before",
+      "cost_idx": 95.7,
+      "revenue_idx": 151.3,
+      "roas": 9.8001
+    },
+    {
+      "date": "2023-10-20",
+      "period": "before",
+      "cost_idx": 95.3,
+      "revenue_idx": 464.9,
+      "roas": 30.2547
+    },
+    {
+      "date": "2023-10-21",
+      "period": "before",
+      "cost_idx": 109.9,
+      "revenue_idx": 19.5,
+      "roas": 1.1016
+    },
+    {
+      "date": "2023-10-22",
+      "period": "before",
+      "cost_idx": 109.2,
+      "revenue_idx": 129.5,
+      "roas": 7.3505
+    },
+    {
+      "date": "2023-10-23",
+      "period": "before",
+      "cost_idx": 106.8,
+      "revenue_idx": 210.2,
+      "roas": 12.2046
+    },
+    {
+      "date": "2023-10-24",
+      "period": "before",
+      "cost_idx": 99.1,
+      "revenue_idx": 3.3,
+      "roas": 0.2042
+    },
+    {
+      "date": "2023-10-25",
+      "period": "before",
+      "cost_idx": 92.3,
+      "revenue_idx": 26.8,
+      "roas": 1.8009
+    },
+    {
+      "date": "2023-10-26",
+      "period": "before",
+      "cost_idx": 72.7,
+      "revenue_idx": 0.0,
+      "roas": 0.0
+    },
+    {
+      "date": "2023-10-27",
+      "period": "before",
+      "cost_idx": 80.9,
+      "revenue_idx": 70.6,
+      "roas": 5.411
+    },
+    {
+      "date": "2023-10-28",
+      "period": "before",
+      "cost_idx": 83.8,
+      "revenue_idx": 27.3,
+      "roas": 2.0174
+    },
+    {
+      "date": "2023-10-29",
+      "period": "before",
+      "cost_idx": 90.2,
+      "revenue_idx": 88.1,
+      "roas": 6.0514
+    },
+    {
+      "date": "2023-10-30",
+      "period": "before",
+      "cost_idx": 90.2,
+      "revenue_idx": 40.5,
+      "roas": 2.7842
+    },
+    {
+      "date": "2023-10-31",
+      "period": "before",
+      "cost_idx": 77.6,
+      "revenue_idx": 10.1,
+      "roas": 0.8059
+    },
+    {
+      "date": "2023-11-01",
+      "period": "after",
+      "cost_idx": 100.4,
+      "revenue_idx": 181.8,
+      "roas": 11.2298
+    },
+    {
+      "date": "2023-11-02",
+      "period": "after",
+      "cost_idx": 100.5,
+      "revenue_idx": 0.0,
+      "roas": 0.0
+    },
+    {
+      "date": "2023-11-03",
+      "period": "after",
+      "cost_idx": 91.7,
+      "revenue_idx": 154.3,
+      "roas": 10.4289
+    },
+    {
+      "date": "2023-11-04",
+      "period": "after",
+      "cost_idx": 102.9,
+      "revenue_idx": 111.8,
+      "roas": 6.737
+    },
+    {
+      "date": "2023-11-05",
+      "period": "after",
+      "cost_idx": 103.4,
+      "revenue_idx": 546.9,
+      "roas": 32.792
+    },
+    {
+      "date": "2023-11-06",
+      "period": "after",
+      "cost_idx": 83.7,
+      "revenue_idx": 37.8,
+      "roas": 2.8016
+    },
+    {
+      "date": "2023-11-07",
+      "period": "after",
+      "cost_idx": 116.8,
+      "revenue_idx": 54.8,
+      "roas": 2.9078
+    },
+    {
+      "date": "2023-11-08",
+      "period": "after",
+      "cost_idx": 94.3,
+      "revenue_idx": 101.2,
+      "roas": 6.6504
+    },
+    {
+      "date": "2023-11-09",
+      "period": "after",
+      "cost_idx": 60.0,
+      "revenue_idx": 10.5,
+      "roas": 1.0894
+    },
+    {
+      "date": "2023-11-10",
+      "period": "after",
+      "cost_idx": 134.1,
+      "revenue_idx": 30.9,
+      "roas": 1.427
+    },
+    {
+      "date": "2023-11-11",
+      "period": "after",
+      "cost_idx": 99.8,
+      "revenue_idx": 0.0,
+      "roas": 0.0
+    },
+    {
+      "date": "2023-11-12",
+      "period": "after",
+      "cost_idx": 87.8,
+      "revenue_idx": 78.7,
+      "roas": 5.5623
+    },
+    {
+      "date": "2023-11-13",
+      "period": "after",
+      "cost_idx": 103.1,
+      "revenue_idx": 11.5,
+      "roas": 0.689
+    },
+    {
+      "date": "2023-11-14",
+      "period": "after",
+      "cost_idx": 97.6,
+      "revenue_idx": 262.1,
+      "roas": 16.6483
+    },
+    {
+      "date": "2023-11-15",
+      "period": "after",
+      "cost_idx": 99.7,
+      "revenue_idx": 67.4,
+      "roas": 4.1957
+    },
+    {
+      "date": "2023-11-16",
+      "period": "after",
+      "cost_idx": 10.7,
+      "revenue_idx": 0.0,
+      "roas": null
+    },
+    {
+      "date": "2023-11-17",
+      "period": "after",
+      "cost_idx": 192.0,
+      "revenue_idx": 69.3,
+      "roas": 2.2371
+    },
+    {
+      "date": "2023-11-18",
+      "period": "after",
+      "cost_idx": 106.1,
+      "revenue_idx": 405.5,
+      "roas": 23.6943
+    },
+    {
+      "date": "2023-11-19",
+      "period": "after",
+      "cost_idx": 65.1,
+      "revenue_idx": 172.5,
+      "roas": 16.4311
+    },
+    {
+      "date": "2023-11-20",
+      "period": "after",
+      "cost_idx": 107.3,
+      "revenue_idx": 17.0,
+      "roas": 0.9815
+    },
+    {
+      "date": "2023-11-21",
+      "period": "after",
+      "cost_idx": 109.0,
+      "revenue_idx": 391.4,
+      "roas": 22.2547
+    },
+    {
+      "date": "2023-11-22",
+      "period": "after",
+      "cost_idx": 74.3,
+      "revenue_idx": 410.8,
+      "roas": 34.2796
+    },
+    {
+      "date": "2023-11-23",
+      "period": "after",
+      "cost_idx": 38.4,
+      "revenue_idx": 24.7,
+      "roas": 3.9949
+    },
+    {
+      "date": "2023-11-24",
+      "period": "after",
+      "cost_idx": 155.6,
+      "revenue_idx": 250.2,
+      "roas": 9.9663
+    },
+    {
+      "date": "2023-11-25",
+      "period": "after",
+      "cost_idx": 99.5,
+      "revenue_idx": 93.3,
+      "roas": 5.8079
+    },
+    {
+      "date": "2023-11-26",
+      "period": "after",
+      "cost_idx": 105.3,
+      "revenue_idx": 212.8,
+      "roas": 12.5264
+    },
+    {
+      "date": "2023-11-27",
+      "period": "after",
+      "cost_idx": 8.1,
+      "revenue_idx": 0.0,
+      "roas": null
+    },
+    {
+      "date": "2023-11-28",
+      "period": "after",
+      "cost_idx": 188.0,
+      "revenue_idx": 108.8,
+      "roas": 3.5877
+    },
+    {
+      "date": "2023-11-29",
+      "period": "after",
+      "cost_idx": 115.8,
+      "revenue_idx": 0.0,
+      "roas": 0.0
+    },
+    {
+      "date": "2023-11-30",
+      "period": "after",
+      "cost_idx": 77.0,
+      "revenue_idx": 0.0,
+      "roas": 0.0
+    }
+  ]
+}

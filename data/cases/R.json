@@ -1,0 +1,57 @@
+{
+  "id": "R",
+  "code": "R사",
+  "title": "Meta 소재 테스트 체계화",
+  "platform": "meta",
+  "channel": "Meta",
+  "industry": "중장년 여성 의류",
+  "before": {
+    "label": "개선 전"
+  },
+  "after": {
+    "label": "개선 후"
+  },
+  "verified": "pending",
+  "contribution": {
+    "stars": 4,
+    "note": "사수와 공동 운영 · 실무 운영 담당"
+  },
+  "summary": "매일 소재를 테스트하고 명확한 OFF 기준으로 걸러, 운영 기록상 ROAS를 500%대에서 1000%까지 끌어올렸습니다.",
+  "problem": "다른 매체 효율이 떨어지면서 Meta에서 빠르게 고효율 소재를 찾아야 했습니다.",
+  "actions": [
+    "매일 할인율 강조·가격 강조 소재를 2개씩 기획해 별도 캠페인으로 테스트",
+    "5천원 소진 후 전환이 없거나 ROAS 1000% 미만이면 OFF (최근 14일 기준)",
+    "고효율 소재는 어드밴티지 캠페인 리타겟팅으로 확장"
+  ],
+  "result": "운영 기록상 ROAS 500%대 → 1000%. 광고관리자 원본 리포트는 보관하지 않아 수치 검증 자료는 없습니다.",
+  "notes": [
+    "원본 리포트 미보유 — 운영 기록 기준 수치"
+  ],
+  "kpis": [
+    {
+      "key": "roas",
+      "label": "ROAS (운영 기록)",
+      "kind": "text",
+      "before": "500%대",
+      "after": "1000%",
+      "change": null
+    },
+    {
+      "key": "rule",
+      "label": "소재 OFF 기준",
+      "kind": "text",
+      "before": null,
+      "after": "ROAS 1000% 미만",
+      "change": null
+    },
+    {
+      "key": "test",
+      "label": "신규 소재 테스트",
+      "kind": "text",
+      "before": null,
+      "after": "하루 2개",
+      "change": null
+    }
+  ],
+  "series": []
+}

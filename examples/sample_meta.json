@@ -1,0 +1,17 @@
+{
+  "id": "A",
+  "code": "A사",
+  "title": "케이스 제목 (예: Meta 리타겟팅 효율 개선)",
+  "platform": "meta",
+  "channel": "Meta",
+  "industry": "업종 (예: 뷰티 자사몰)",
+  "before": { "from": "2025-01-01", "to": "2025-01-31", "label": "2025년 1월" },
+  "after":  { "from": "2025-02-01", "to": "2025-02-28", "label": "2025년 2월" },
+  "verified": "verified",
+  "contribution": { "stars": 5, "note": "단독 운영" },
+  "summary": "카드에 보이는 한두 문장 요약",
+  "problem": "어떤 문제가 있었는지",
+  "actions": ["실행한 일 1", "실행한 일 2"],
+  "result": "결과 설명",
+  "notes": ["비교 기준 등 참고 사항"]
+}
