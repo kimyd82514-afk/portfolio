@@ -1,10 +1,8 @@
-/* 포트폴리오 화면 그리기 — 데이터는 data/ 폴더의 JSON 파일에서 읽습니다. */
-const PLATFORM = {
-  meta: { label: 'Meta', color: '#257de0' },
-  naver: { label: '네이버', color: '#008a17' },
-  google: { label: 'Google', color: '#f2a600' },
-};
-const MINT = { 700: '#0f7f66', 500: '#1fbf9a', 300: '#6fdcc0', 100: '#cdf3e8' };
+/* 포트폴리오 화면 그리기 — 데이터는 data/ 폴더의 JSON 파일에서 읽습니다.
+   케이스를 추가하면(data/cases/index.json 목록 + 케이스 JSON) 같은 형식의 섹션이 자동으로 생깁니다. */
+const NS = 'http://www.w3.org/2000/svg';
+const ACCENT = '#f0441b';
+const VOLUME_KEYS = ['cost', 'conversion_value', 'impressions', 'clicks', 'conversions'];
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -12,282 +10,277 @@ const el = (tag, cls, text) => {
   if (text != null) n.textContent = text;
   return n;
 };
-const loadJSON = (path) => fetch(path, { cache: 'no-cache' }).then((r) => {
-  if (!r.ok) throw new Error(path + ' 를 불러오지 못했습니다');
-  return r.json();
-});
-const pct = (v, d = 1) => (v == null ? '—' : (v * 100).toFixed(d) + '%');
-const roasText = (v) => (v == null ? '—' : Math.round(v * 100).toLocaleString('ko-KR') + '%');
+const svg = (tag, attrs = {}, text) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text != null) n.textContent = text;
+  return n;
+};
+const loadJSON = (p) => fetch(p, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
+const signed = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(d) + '%';
+const roasText = (v) => Math.round(v * 100).toLocaleString('ko-KR') + '%';
+const ym = (s) => s.replace('-', '.');
+const good = (k) => (k.invert == null ? null : k.invert ? k.change < 0 : k.change > 0);
 
-function kpiValue(k, side) {
-  const v = k[side];
-  if (v == null) return '—';
-  if (k.kind === 'pct') return k.key === 'roas' ? roasText(v) : pct(v, 2);
-  return String(v);
-}
-
-function deltaClass(k) {
-  if (k.change == null || k.invert == null) return 'flat';
-  const up = k.change > 0;
-  return (k.invert ? !up : up) ? 'good' : 'bad';
-}
-const VOLUME_KEYS = ['cost', 'conversion_value', 'impressions', 'clicks', 'conversions'];
-function deltaText(k, perDay) {
-  if (k.change == null) return '';
-  const arrow = k.change > 0 ? '▲' : k.change < 0 ? '▼' : '';
-  const tail = perDay && VOLUME_KEYS.includes(k.key) ? ' (하루 평균)' : '';
-  return `${arrow} ${Math.abs(k.change * 100).toFixed(1)}%${tail}`;
-}
-
-async function renderNav(active) {
-  const nav = document.getElementById('nav');
-  if (!nav) return;
-  const idx = await loadJSON('data/cases/index.json');
-  const links = [['index.html', '개요', 'home']];
-  for (const id of idx.cases) links.push([`case.html?id=${encodeURIComponent(id)}`, `${id}사 케이스`, id]);
-  links.push(['index.html#career', '경력', 'career']);
-  for (const [href, label, key] of links) {
-    const a = el('a', key === active ? 'active' : '', label);
-    a.href = href;
-    nav.append(a);
-  }
-}
-
-/* ---------- 개요(홈) ---------- */
-async function renderHome() {
-  await renderNav('home');
+async function main() {
   const [site, idx] = await Promise.all([loadJSON('data/site.json'), loadJSON('data/cases/index.json')]);
-  document.getElementById('p-headline').textContent = site.headline;
-  document.getElementById('p-intro').textContent = site.intro;
-  const chips = document.getElementById('p-chips');
-  [site.company, `${site.period.from.replace('-', '.')} – ${site.period.to.replace('-', '.')}`, ...site.certs].forEach((t) => chips.append(el('span', 'chip', t)));
-
-  const kg = document.getElementById('highlights');
-  site.highlights.forEach((h) => {
-    const c = el('div', 'kpi');
-    c.append(el('div', 'label', h.label), el('div', 'value', h.value), el('div', 'prev', h.note));
-    kg.append(c);
-  });
-
-  const list = document.getElementById('cases');
   const cases = await Promise.all(idx.cases.map((id) => loadJSON(`data/cases/${id}.json`)));
-  cases.forEach((c) => list.append(caseCard(c)));
-
-  renderTimeline(document.getElementById('timeline'), site);
-  const st = document.getElementById('strengths');
-  site.strengths.forEach(([t, d]) => { const li = el('li'); li.append(el('b', '', t + ' — '), document.createTextNode(d)); st.append(li); });
-  const du = document.getElementById('duties');
-  site.duties.forEach((d) => du.append(el('li', '', d)));
-  const tg = document.getElementById('tools');
-  site.tools.forEach((t) => tg.append(el('span', 'tag', t)));
-  const ed = document.getElementById('edu');
-  [...site.certs, ...site.education].forEach((t) => ed.append(el('li', '', t)));
+  renderNav(cases);
+  renderHero(site);
+  renderIntro(site);
+  const box = document.getElementById('case-list');
+  cases.forEach((c, i) => box.append(renderCase(c, i)));
+  renderBio(site);
 }
 
-function caseCard(c) {
-  const a = el('a', 'card case-card');
-  a.href = `case.html?id=${encodeURIComponent(c.id)}`;
-  const top = el('div', 'top');
-  const p = PLATFORM[c.platform] || { label: c.channel, color: MINT[500] };
-  const chip = el('span', 'chip');
-  const dot = el('span', 'dot'); dot.style.background = p.color;
-  chip.append(dot, document.createTextNode(c.channel));
-  top.append(chip, verifiedBadge(c.verified));
-  a.append(top, el('h3', '', `${c.code} · ${c.title}`));
-  const period = c.before.from ? `${c.before.label} → ${c.after.label}` : '기간 비공개';
-  a.append(el('div', 'meta', `${c.industry} · ${period}`));
-  const pick = ['roas', 'conversion_value'];
-  const mini = el('div', 'mini');
-  const shown = c.kpis.filter((k) => pick.includes(k.key)).slice(0, 2);
-  (shown.length ? shown : c.kpis.slice(0, 2)).forEach((k) => {
-    const d = el('div');
-    d.append(el('div', 'l', k.label + (c.compare_per_day && VOLUME_KEYS.includes(k.key) ? ' (하루 평균)' : '')));
-    const v = k.kind === 'pct' || k.kind === 'text'
-      ? `${kpiValue(k, 'before')} → ${kpiValue(k, 'after')}`
-      : (deltaText(k).replace('▲ ', '+').replace('▼ ', '−') || kpiValue(k, 'after'));
-    const vv = el('div', 'v ' + (k.kind === 'text' ? '' : deltaClass(k)), v.replace(/^— → /, ''));
-    d.append(vv);
-    mini.append(d);
+function renderNav(cases) {
+  const left = document.getElementById('nav-left');
+  [['#intro', 'INTRODUCTION'], ['#cases', 'CASES'], ['#career', 'CAREER']].forEach(([h, t]) => { const a = el('a', '', t); a.href = h; left.append(a); });
+  const right = document.getElementById('nav-right');
+  cases.forEach((c) => { const a = el('a', '', `(${c.code})`); a.href = `#case-${c.id}`; right.append(a); });
+}
+
+function renderHero(site) {
+  document.getElementById('h-ko').textContent = site.name;
+  document.getElementById('h-en').textContent = site.name_en;
+  document.getElementById('h-role').textContent = `${site.role_en} · ${site.company}`;
+}
+
+function renderIntro(site) {
+  document.getElementById('i-meta').textContent = `${site.name_en}  |  ${site.role}  |  ${ym(site.period.from)} – ${ym(site.period.to)}`;
+  const cols = document.getElementById('i-cols');
+  site.intro_paragraphs.forEach((p) => cols.append(el('p', '', p)));
+  const fig = document.getElementById('i-figures');
+  site.figures.forEach((f) => { const d = el('div'); d.append(el('div', 'n', f.n), el('div', 'l', f.l)); fig.append(d); });
+}
+
+/* ---------- 케이스 한 건 = 인포그래픽 보드 한 장 ---------- */
+function renderCase(c, i) {
+  const sec = el('section', 'case');
+  sec.id = `case-${c.id}`;
+  const head = el('div', 'case-head');
+  head.append(el('div', 'case-label', `Case ${String(i + 1).padStart(2, '0')} · ${c.channel}`));
+  const h3 = el('h3');
+  h3.append(el('span', '', `${c.code} · ${c.title}`), el('span', '', c.summary));
+  head.append(h3);
+  const tags = el('div', 'case-tags');
+  tags.append(el('span', '', c.industry));
+  if (c.before.from) tags.append(el('span', '', `${c.before.label} → ${c.after.label}`));
+  tags.append(el('span', c.verified === 'verified' ? 'verified' : '', c.verified === 'verified' ? '원본 데이터 검증' : '운영 기록 기준'));
+  const st = el('span');
+  st.append(el('span', 'stars', '★'.repeat(c.contribution.stars) + '☆'.repeat(5 - c.contribution.stars)), document.createTextNode(' ' + c.contribution.note));
+  tags.append(st);
+  head.append(tags);
+  sec.append(head);
+
+  const src = sourceLine(c);
+  const board = el('div', 'wrap board');
+
+  const left = el('div', 'col');
+  left.append(el('div', 'pill', '결과를 수치로 확인했습니다'));
+  left.append(heroPanel(c, src));
+  const changes = c.kpis.filter((k) => k.change != null);
+  if (changes.length) left.append(barsPanel(c, changes));
+
+  const mid = el('div', 'col');
+  mid.append(el('div', 'pill on', '기간별 흐름을 살펴봤습니다'));
+  mid.append(curvePanel(c, src));
+
+  const right = el('div', 'col');
+  right.append(el('div', 'pill', '이렇게 실행했습니다'));
+  const p1 = el('div', 'panel');
+  p1.append(el('div', 'label-sm', '문제'), el('p', 'body', c.problem), el('div', 'label-sm', '실행'));
+  const ol = el('ol', 'steps');
+  c.actions.forEach((a) => ol.append(el('li', '', a)));
+  p1.append(ol);
+  const p2 = el('div', 'panel');
+  p2.append(el('div', 'label-sm', '결과'), el('p', 'body', c.result));
+  if (c.notes && c.notes.length) p2.append(el('div', 'src', c.notes.join(' · ')));
+  right.append(p1, p2);
+
+  board.append(left, mid, right);
+  sec.append(board);
+  return sec;
+}
+
+function sourceLine(c) {
+  const period = c.before.from ? `${ym(c.before.from.slice(0, 7))} – ${ym(c.after.to.slice(0, 7))}` : '기간 비공개';
+  return `${period} | 출처: ${c.verified === 'verified' ? '운영 리포트 원본(RAW)' : '운영 기록'}`;
+}
+
+/* 원형 게이지: 가장 의미 있는 개선 지표 하나 */
+function heroPanel(c, src) {
+  const p = el('div', 'panel');
+  let num, cap, ratio = null;
+  if (c.hero) { num = c.hero.text; cap = c.hero.label + (c.hero.before ? ` · 이전 ${c.hero.before}` : ''); ratio = c.hero.ratio ?? null; }
+  else {
+    const roas = c.kpis.find((k) => k.key === 'roas');
+    const rev = c.kpis.find((k) => k.key === 'conversion_value');
+    const pick = roas && roas.change > 0 ? roas : rev || roas;
+    num = signed(pick.change);
+    const perDay = c.compare_per_day && VOLUME_KEYS.includes(pick.key) ? ' (하루 평균)' : '';
+    cap = pick.key === 'roas' ? `ROAS ${roasText(pick.before)} → ${roasText(pick.after)}` : `${pick.label}${perDay} 증가`;
+    ratio = Math.min(Math.abs(pick.change), 1);
+  }
+  p.append(el('h4', '', 'Q. 가장 크게 달라진 지표는?'));
+  const g = el('div', 'gauge');
+  if (ratio != null) g.append(ring(ratio, c.code));
+  const t = el('div');
+  t.append(el('div', 'num', num), el('div', 'cap', cap));
+  g.append(t);
+  p.append(g, el('div', 'src', src));
+  return p;
+}
+
+function ring(ratio, label) {
+  const s = svg('svg', { width: 132, height: 132, viewBox: '0 0 132 132', role: 'img', 'aria-label': `${Math.round(ratio * 100)}% 게이지` });
+  const r = 54, C = 2 * Math.PI * r;
+  s.append(svg('circle', { cx: 66, cy: 66, r, fill: 'none', stroke: '#efefef', 'stroke-width': 14 }));
+  s.append(svg('circle', { cx: 66, cy: 66, r, fill: 'none', stroke: ACCENT, 'stroke-width': 14, 'stroke-dasharray': `${C * ratio} ${C}`, transform: 'rotate(-90 66 66)' }));
+  s.append(svg('text', { x: 66, y: 72, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#1b1b1b' }, label));
+  return s;
+}
+
+/* 강조 막대: 증가율 순, 가장 크게 좋아진 지표만 강조색 */
+function barsPanel(c, changes) {
+  const p = el('div', 'panel');
+  p.append(el('h4', '', 'Q. 지표별로 얼마나 달라졌나요?'));
+  const order = ['conversion_value', 'conversions', 'roas', 'cvr', 'cpa', 'cost', 'ctr', 'clicks'];
+  const rows = changes.filter((k) => order.includes(k.key)).sort((a, b) => b.change - a.change).slice(0, 6);
+  const topKey = rows.filter((k) => good(k)).sort((a, b) => Math.abs(b.change) - Math.abs(a.change))[0]?.key;
+  const max = Math.max(...rows.map((k) => Math.abs(k.change)));
+  const box = el('div', 'bars');
+  rows.forEach((k) => {
+    const g = good(k);
+    const row = el('div', 'row' + (k.key === topKey ? ' top' : '') + (g === false ? ' neg' : ''));
+    const perDay = c.compare_per_day && VOLUME_KEYS.includes(k.key) ? '*' : '';
+    const track = el('div', 'track');
+    const fill = el('div', 'fill');
+    fill.style.width = (Math.abs(k.change) / max) * 100 + '%';
+    track.append(fill);
+    row.append(el('div', 'name', k.label + perDay), track, el('div', 'val', signed(k.change)));
+    box.append(row);
   });
-  a.append(mini, el('p', 'summary', c.summary));
-  const foot = el('div', 'meta');
-  foot.append(el('span', 'stars', '★'.repeat(c.contribution.stars) + '☆'.repeat(5 - c.contribution.stars)), document.createTextNode(' ' + c.contribution.note));
-  a.append(foot, el('span', 'more', '자세히 보기 →'));
-  return a;
+  p.append(box, el('div', 'src', '강조색 = 가장 크게 좋아진 지표 · 빗금 = 나빠진 지표' + (c.compare_per_day ? ' · * 하루 평균 기준' : '')));
+  return p;
 }
 
-function verifiedBadge(v) {
-  return v === 'verified' ? el('span', 'badge ok', '원본 데이터 검증') : el('span', 'badge pending', '운영 기록 기준');
+/* 곡선 차트: 주 단위 ROAS 흐름 */
+function weekly(c) {
+  const roas = c.kpis.find((k) => k.key === 'roas' && k.kind === 'pct');
+  if (!c.series || !c.series.length || !roas) return [];
+  const start = new Date(c.series[0].date + 'T00:00:00Z');
+  const weeks = new Map();
+  c.series.forEach((s) => {
+    const w = Math.floor((new Date(s.date + 'T00:00:00Z') - start) / 864e5 / 7);
+    const cur = weeks.get(w) || { rev: 0, cost: 0, days: 0, first: s.date, period: s.period };
+    cur.rev += s.revenue_idx || 0; cur.cost += s.cost_idx || 0; cur.days += 1;
+    if (s.period === 'after') cur.period = 'after';
+    weeks.set(w, cur);
+  });
+  return [...weeks.values()]
+    .filter((w) => w.cost >= 20 * w.days && w.days >= 5)
+    .map((w) => ({ date: w.first, period: w.period, roas: (w.rev / w.cost) * roas.before }));
 }
 
-function renderTimeline(box, site) {
-  const toM = (s) => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
+function curvePanel(c, src) {
+  const p = el('div', 'panel feature');
+  const roas = c.kpis.find((k) => k.key === 'roas' && k.kind === 'pct');
+  const pts = weekly(c);
+  p.append(el('div', 'kicker', pts.length ? `${c.channel} 주간 ROAS 흐름` : `${c.channel} 운영 기록`));
+  let big = '';
+  if (roas) big = `ROAS ${roasText(roas.before)} → ${roasText(roas.after)}`;
+  else if (c.hero) big = `ROAS ${c.hero.before ? c.hero.before + ' → ' : ''}${c.hero.text}`;
+  p.append(el('div', 'big', big));
+  if (pts.length >= 2) {
+    p.append(el('div', 'sub', '주 단위 평균 · 광고비가 아주 적은 주는 제외'));
+    p.append(curve(pts));
+  } else {
+    p.append(el('div', 'sub', '원본 리포트가 없어 기간별 곡선은 그리지 않았습니다.'));
+    const ol = el('ol', 'steps');
+    c.kpis.forEach((k) => { const li = el('li', '', `${k.label} · ${k.before ? k.before + ' → ' : ''}${k.after}`); li.style.color = '#fff'; ol.append(li); });
+    p.append(ol);
+  }
+  p.append(el('div', 'src', src));
+  return p;
+}
+
+function curve(pts) {
+  const W = 340, H = 300, m = { l: 18, r: 30, t: 46, b: 44 };
+  const s = svg('svg', { class: 'curve', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '주간 ROAS 추이 곡선' });
+  const ys = pts.map((p) => p.roas);
+  const lo = Math.min(...ys) * 0.55, hi = Math.max(...ys) * 1.12;
+  const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r);
+  const y = (v) => H - m.b - ((v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const P = pts.map((p, i) => [x(i), y(p.roas)]);
+  const ai = pts.findIndex((p) => p.period === 'after');
+  if (ai > 0) {
+    const ax = (P[ai - 1][0] + P[ai][0]) / 2;
+    s.append(svg('rect', { x: ax, y: m.t - 18, width: W - m.r + 12 - ax, height: H - m.b - m.t + 18, fill: 'rgba(255,255,255,0.12)' }));
+    s.append(svg('line', { x1: ax, x2: ax, y1: m.t - 18, y2: H - m.b, stroke: 'rgba(255,255,255,0.7)', 'stroke-dasharray': '3 3' }));
+    s.append(svg('text', { x: ax + 6, y: m.t - 6, fill: '#fff', 'font-size': 11, 'font-weight': 600 }, '비교 후'));
+  }
+  s.append(svg('line', { x1: m.l, x2: W - m.r + 12, y1: H - m.b, y2: H - m.b, stroke: 'rgba(255,255,255,0.8)' }));
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
+  }
+  s.append(svg('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 2.2 }));
+  const label = new Set([0, Math.floor((P.length - 1) / 2), P.length - 1]);
+  P.forEach(([px, py], i) => {
+    const last = i === P.length - 1;
+    s.append(svg('circle', { cx: px, cy: py, r: last ? 5 : 3.5, fill: '#fff' }));
+    if (label.has(i)) {
+      const anchor = i === 0 ? 'start' : last ? 'end' : 'middle';
+      s.append(svg('text', { x: px, y: py - 12, 'text-anchor': anchor, fill: '#fff', 'font-size': last ? 18 : 12, 'font-weight': 700 }, roasText(pts[i].roas)));
+      s.append(svg('text', { x: px, y: H - m.b + 18, 'text-anchor': anchor, fill: '#fff', 'font-size': 11 }, pts[i].date.slice(5).replace('-', '/') + ' 주'));
+    }
+  });
+  return s;
+}
+
+/* ---------- 경력 (Biography 형식) ---------- */
+function renderBio(site) {
+  const brands = document.getElementById('b-brands');
+  site.career.forEach(([name, s, e]) => {
+    const li = el('li');
+    li.append(el('span', '', s ? `${ym(s)} – ${ym(e)}` : '기간 정리 중'), el('span', '', name));
+    brands.append(li);
+  });
+  const work = document.getElementById('b-work');
+  site.strengths.forEach(([t, d]) => { const li = el('li'); li.append(el('span', '', t), el('span', '', d)); work.append(li); });
+  site.duties.forEach((d) => work.append(el('li', 'plain', d)));
+  const tools = document.getElementById('b-tools');
+  site.tools.forEach((t) => { const li = el('li'); li.append(el('span', '', 'Tool'), el('span', '', t)); tools.append(li); });
+  site.certs.forEach((t) => { const li = el('li'); li.append(el('span', '', 'Certificate'), el('span', '', t)); tools.append(li); });
+  site.education.forEach((t) => { const li = el('li'); li.append(el('span', '', 'Education'), el('span', '', t)); tools.append(li); });
+
+  const box = document.getElementById('timeline');
+  const toM = (v) => { const [y, m] = v.split('-').map(Number); return y * 12 + m - 1; };
   const start = toM(site.period.from), end = toM(site.period.to) + 1, span = end - start;
   const pos = (m) => ((m - start) / span) * 100;
-  const axis = el('div', 't-axis');
-  const ticks = el('div', 'ticks');
+  const axis = el('div', 't-axis'), ticks = el('div', 'ticks');
   for (let m = start; m < end; m += 6) {
-    const s = el('span', '', `${Math.floor(m / 12)}.${String((m % 12) + 1).padStart(2, '0')}`);
-    s.style.left = pos(m) + '%';
-    ticks.append(s);
+    const t = el('span', '', `${Math.floor(m / 12)}.${String((m % 12) + 1).padStart(2, '0')}`);
+    t.style.left = pos(m) + '%';
+    ticks.append(t);
   }
   axis.append(el('div'), ticks);
   box.append(axis);
   site.career.forEach(([name, s, e]) => {
-    const row = el('div', 't-row');
-    const track = el('div', 't-track');
-    const bar = el('div', 't-bar' + (s ? '' : ' unknown'));
+    const row = el('div', 't-row'), track = el('div', 't-track'), bar = el('div', 't-bar' + (s ? '' : ' unknown'));
     const a = s ? toM(s) : start, z = e ? toM(e) + 1 : end;
     bar.style.left = pos(a) + '%';
     bar.style.width = pos(z) - pos(a) + '%';
-    bar.title = s ? `${name} · ${s.replace('-', '.')} – ${e.replace('-', '.')}` : `${name} · 기간 정리 중`;
     track.append(bar);
     row.append(el('div', 't-name', name), track);
     box.append(row);
   });
 }
 
-/* ---------- 케이스 상세 ---------- */
-async function renderCase() {
-  const id = new URLSearchParams(location.search).get('id');
-  await renderNav(id);
-  const box = document.getElementById('case');
-  let c;
-  try { c = await loadJSON(`data/cases/${encodeURIComponent(id)}.json`); }
-  catch (e) { box.append(el('p', 'empty', '케이스를 찾을 수 없습니다.')); return; }
-  document.title = `${c.code} · ${c.title} | 김도현 포트폴리오`;
-  document.getElementById('c-title').textContent = `${c.code} · ${c.title}`;
-  document.getElementById('c-desc').textContent = `${c.channel} · ${c.industry}`;
-
-  const fb = document.getElementById('c-filter');
-  const p = PLATFORM[c.platform] || { label: c.channel, color: MINT[500] };
-  const chip = el('span', 'chip'); const dot = el('span', 'dot'); dot.style.background = p.color;
-  chip.append(dot, document.createTextNode(p.label));
-  fb.append(chip);
-  if (c.before.from) {
-    const days = c.days || {};
-    fb.append(el('span', 'chip', `비교 전 · ${c.before.label}${days.before ? ` (${days.before}일)` : ''}`), el('span', 'arrow', '→'),
-      el('span', 'chip mint', `비교 후 · ${c.after.label}${days.after ? ` (${days.after}일)` : ''}`));
-    fb.append(el('span', 'chip', c.compare_per_day ? '하루 평균으로 비교' : '월 합계로 비교'));
-  }
-  fb.append(el('span', 'spacer'), verifiedBadge(c.verified));
-
-  const kg = document.getElementById('c-kpis');
-  if (c.kpis.length >= 10) kg.classList.add('five');
-  c.kpis.forEach((k) => {
-    const card = el('div', 'kpi');
-    card.append(el('div', 'label', k.label), el('div', 'value', kpiValue(k, 'after')));
-    if (k.before != null) card.append(el('div', 'prev', `이전 ${kpiValue(k, 'before')}`));
-    if (k.change != null) card.append(el('div', 'delta ' + deltaClass(k), deltaText(k, c.compare_per_day)));
-    kg.append(card);
-  });
-
-  if (c.series && c.series.length) {
-    lineChart('chart-roas', c.series, [{ key: 'roas', label: 'ROAS', color: MINT[700], scale: 100 }], (v) => v + '%');
-    lineChart('chart-index', c.series, [
-      { key: 'revenue_idx', label: '전환매출 지수', color: MINT[500] },
-      { key: 'cost_idx', label: '광고비 지수', color: '#9aa9ad', dash: [4, 4] },
-    ], (v) => v);
-  } else {
-    ['chart-roas', 'chart-index'].forEach((id) => { document.getElementById(id).closest('section').hidden = true; });
-  }
-  const changes = c.kpis.filter((k) => k.change != null);
-  if (changes.length) changeChart('chart-change', changes);
-  else document.getElementById('chart-change').closest('section').hidden = true;
-  if (!(c.series && c.series.length) && !changes.length) {
-    const kg2 = document.getElementById('c-kpis');
-    kg2.after(el('p', 'footnote', '원본 리포트가 없어 일자별 추이 차트는 표시하지 않습니다.'));
-  }
-
-  const tb = document.getElementById('c-table');
-  c.kpis.forEach((k) => {
-    const tr = el('tr');
-    const d = el('td', deltaClass(k), deltaText(k, c.compare_per_day) || '—');
-    tr.append(el('td', '', k.label), el('td', '', kpiValue(k, 'before')), el('td', '', kpiValue(k, 'after')), d);
-    tb.append(tr);
-  });
-
-  document.getElementById('s-problem').textContent = c.problem;
-  const ul = document.getElementById('s-actions');
-  c.actions.forEach((a) => ul.append(el('li', '', a)));
-  document.getElementById('s-result').textContent = c.result;
-  const st = document.getElementById('s-contrib');
-  st.append(el('span', 'stars', '★'.repeat(c.contribution.stars) + '☆'.repeat(5 - c.contribution.stars)), document.createTextNode(' ' + c.contribution.note));
-  const fn = document.getElementById('c-notes');
-  fn.textContent = [...(c.notes || []), '금액·건수는 고객사 보호를 위해 구간으로 표기했습니다.'].join(' · ');
-}
-
-function chartDefaults() {
-  if (!window.Chart) return false;
-  Chart.defaults.font.family = 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  Chart.defaults.font.size = 11;
-  Chart.defaults.color = '#6b7c80';
-  return true;
-}
-
-function lineChart(id, series, lines, fmt) {
-  if (!chartDefaults()) return;
-  const ctx = document.getElementById(id);
-  const labels = series.map((s) => s.date.slice(5).replace('-', '/'));
-  const firstAfter = series.findIndex((s) => s.period === 'after');
-  new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels,
-      datasets: lines.map((l) => ({
-        label: l.label,
-        data: series.map((s) => (s[l.key] == null ? null : Math.round(s[l.key] * (l.scale || 1) * 10) / 10)),
-        borderColor: l.color, backgroundColor: l.color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4,
-        borderDash: l.dash || [], tension: 0, spanGaps: false,
-      })),
-    },
-    options: {
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { display: lines.length > 1, position: 'top', align: 'end', labels: { boxWidth: 10, boxHeight: 10 } },
-        tooltip: { callbacks: { label: (t) => `${t.dataset.label} ${fmt(t.parsed.y)}` } },
-      },
-      scales: {
-        x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
-        y: { grid: { color: '#e2eeec' }, ticks: { callback: (v) => fmt(v) } },
-      },
-    },
-    plugins: [{
-      id: 'afterLine',
-      beforeDatasetsDraw(chart) {
-        if (firstAfter <= 0) return;
-        const { ctx: g, chartArea: a, scales: { x } } = chart;
-        const px = x.getPixelForValue(firstAfter) - (x.getPixelForValue(1) - x.getPixelForValue(0)) / 2;
-        g.save();
-        g.fillStyle = 'rgba(31,191,154,0.07)';
-        g.fillRect(px, a.top, a.right - px, a.bottom - a.top);
-        g.strokeStyle = '#6fdcc0'; g.setLineDash([3, 3]);
-        g.beginPath(); g.moveTo(px, a.top); g.lineTo(px, a.bottom); g.stroke();
-        g.fillStyle = '#0f7f66'; g.font = '600 11px Pretendard, sans-serif';
-        g.fillText('비교 후', px + 6, a.top + 12);
-        g.restore();
-      },
-    }],
-  });
-}
-
-function changeChart(id, kpis) {
-  const canvas = document.getElementById(id);
-  if (!kpis.length) { canvas.parentElement.replaceChildren(el('p', 'empty', '증감 데이터가 없습니다.')); return; }
-  if (!chartDefaults()) return;
-  canvas.parentElement.style.height = Math.max(200, kpis.length * 30 + 40) + 'px';
-  const color = (k) => ({ good: '#14a382', bad: '#e5484d', flat: '#b5c3c6' }[deltaClass(k)]);
-  new Chart(canvas, {
-    type: 'bar',
-    data: {
-      labels: kpis.map((k) => k.label),
-      datasets: [{ data: kpis.map((k) => Math.round(k.change * 1000) / 10), backgroundColor: kpis.map(color), borderRadius: 4, barThickness: 14 }],
-    },
-    options: {
-      indexAxis: 'y', maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (t) => (t.parsed.x > 0 ? '+' : '') + t.parsed.x + '%' } } },
-      scales: { x: { grid: { color: '#e2eeec' }, ticks: { callback: (v) => v + '%' } }, y: { grid: { display: false } } },
-    },
-  });
-}
+main().catch((e) => {
+  document.getElementById('case-list').append(el('p', 'wrap', '데이터를 불러오지 못했습니다: ' + e.message));
+});

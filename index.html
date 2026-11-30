@@ -3,59 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>김도현 · 퍼포먼스 마케팅 포트폴리오</title>
+<title>김도현 · KIM DO HYEON · Performance Marketer</title>
 <meta name="description" content="Meta · 네이버 검색광고 · Google Ads 운영 퍼포먼스 마케터 김도현의 성과 포트폴리오">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="topnav">
-  <div class="container">
-    <a class="logo" href="index.html">김도현<span>Performance Marketing Portfolio</span></a>
-    <nav class="nav" id="nav"></nav>
+<header class="bar">
+  <div class="wrap">
+    <nav class="left" id="nav-left"></nav>
+    <a class="wordmark" href="#top">KIM DO HYEON</a>
+    <nav class="right" id="nav-right"></nav>
   </div>
 </header>
 
-<main class="container">
-  <section class="profile">
-    <div>
-      <h1 id="p-headline">—</h1>
-      <p id="p-intro"></p>
+<section class="hero" id="top">
+  <p class="ko" id="h-ko">김도현</p>
+  <p class="en" id="h-en">KIM DO HYEON</p>
+  <div class="role" id="h-role"></div>
+</section>
+
+<section class="intro" id="intro">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Introduction</h2>
+        <div class="meta" id="i-meta"></div>
+      </div>
     </div>
-    <div class="chips" id="p-chips"></div>
-  </section>
-
-  <div class="kpi-grid" id="highlights"></div>
-
-  <div class="page-header" style="margin-top:28px">
-    <h1>대표 프로젝트</h1>
-    <p>고객사는 이니셜로, 금액·건수는 구간으로 표기했습니다. 카드를 누르면 상세 성과를 볼 수 있습니다.</p>
+    <div class="cols" id="i-cols"></div>
+    <div class="figures" id="i-figures"></div>
   </div>
-  <div class="grid" id="cases"></div>
+</section>
 
-  <div class="grid" style="margin-top:16px">
-    <section class="card span-3" id="career">
-      <div class="card-head"><div><h2>담당 브랜드</h2><p>재직 기간 동안 운영한 브랜드 · 빗금은 담당 기간 정리 중</p></div></div>
-      <div class="timeline" id="timeline"></div>
-    </section>
-    <section class="card">
-      <div class="card-head"><div><h2>핵심 역량</h2></div></div>
-      <ul class="list" id="strengths"></ul>
-    </section>
-    <section class="card">
-      <div class="card-head"><div><h2>주요 업무</h2></div></div>
-      <ul class="list" id="duties"></ul>
-    </section>
-    <section class="card">
-      <div class="card-head"><div><h2>도구 · 자격 · 학력</h2></div></div>
-      <div class="tags" id="tools"></div>
-      <ul class="list" id="edu" style="margin-top:12px"></ul>
-    </section>
+<section class="cases" id="cases">
+  <div id="case-list"></div>
+</section>
+
+<section class="bio" id="career">
+  <div class="wrap">
+    <h2>Career</h2>
+    <div class="bio-cols">
+      <div class="bio-col"><h5>Brands</h5><ul id="b-brands"></ul></div>
+      <div class="bio-col"><h5>Work</h5><ul id="b-work"></ul></div>
+      <div class="bio-col"><h5>Skill &amp; Education</h5><ul id="b-tools"></ul></div>
+    </div>
+    <div class="timeline">
+      <h5>Brand Timeline</h5>
+      <div id="timeline"></div>
+      <div class="t-note">재직 기간 2023.04 – 2024.06 · 빗금은 담당 기간 정리 중</div>
+    </div>
   </div>
-</main>
+</section>
 
-<footer><div class="container">ⓒ 김도현 · 수치는 재직 당시 운영 리포트 기준이며, 고객사 보호를 위해 금액·건수는 구간으로 표기했습니다.</div></footer>
+<footer>
+  <div class="wordmark">KIM DO HYEON</div>
+  <p>수치는 재직 당시 운영 리포트 기준 · 고객사는 이니셜, 금액·건수는 구간으로 표기</p>
+</footer>
 <script src="assets/app.js"></script>
-<script>renderHome();</script>
 </body>
 </html>

@@ -53,5 +53,10 @@
       "change": null
     }
   ],
-  "series": []
+  "series": [],
+  "hero": {
+    "text": "1000%",
+    "before": "500%대",
+    "label": "운영 기록상 ROAS"
+  }
 }
