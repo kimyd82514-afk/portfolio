@@ -171,3 +171,11 @@ footer p { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
 .hero .ko, .hero .en { text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 10px #fff, 0 0 14px #fff; }
 .hero .photo { width: 220px; margin: 0 auto 28px; outline: 3px solid var(--accent); }
 @media (max-width: 720px) { .hero .photo { width: 132px; } .hero .script { top: 84px; width: 100vw; } }
+
+/* 위쪽 케이스 바로가기: CASE ⁰¹O사 ⁰²T치과 ⁰³B치과 */
+.bar nav.right { align-items: baseline; gap: 18px; }
+.bar .nav-label { font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+.bar .case-link { display: inline-flex; align-items: baseline; gap: 3px; letter-spacing: 0; font-weight: 500; }
+.bar .case-link sup { font-size: 9.5px; font-weight: 600; letter-spacing: .04em; color: var(--muted); transform: translateY(-5px); font-variant-numeric: tabular-nums; }
+.bar .case-link.on sup, .bar .case-link:hover sup { color: var(--accent); }
+@media (max-width: 720px) { .bar .nav-label { display: none; } .bar nav.right { gap: 12px; justify-self: end; justify-content: flex-end; } }

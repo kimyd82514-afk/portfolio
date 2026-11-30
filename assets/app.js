@@ -37,7 +37,21 @@ function renderNav(cases) {
   const left = document.getElementById('nav-left');
   [['#intro', 'INTRODUCTION'], ['#cases', 'CASES'], ['#career', 'CAREER']].forEach(([h, t]) => { const a = el('a', '', t); a.href = h; left.append(a); });
   const right = document.getElementById('nav-right');
-  cases.forEach((c) => { const a = el('a', '', `(${c.code})`); a.href = `#case-${c.id}`; right.append(a); });
+  right.append(el('span', 'nav-label', 'CASE'));
+  cases.forEach((c, i) => {
+    const a = el('a', 'case-link');
+    a.href = `#case-${c.id}`;
+    a.append(el('sup', '', String(i + 1).padStart(2, '0')), document.createTextNode(c.code));
+    right.append(a);
+  });
+  // 지금 보고 있는 케이스를 위쪽 메뉴에 표시
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      right.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    setTimeout(() => document.querySelectorAll('section.case').forEach((s) => io.observe(s)), 0);
+  }
 }
 
 function renderHero(site) {
